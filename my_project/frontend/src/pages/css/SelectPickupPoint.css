@@ -1,0 +1,29 @@
+.select-pickup-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.pickup-points-box {
+  background-color: #eb3d3438; /* Or any color that fits your theme */
+  width: 80%; /* Or any width you prefer */
+  max-width: 600px; /* Optional, for larger screens */
+  margin: 30px auto; /* Centers the box */
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  border-radius: 10px; /* Rounded corners */
+}
+
+.pickup-point {
+  background-color: #842d2da9; /* Slightly off-white for the points background */
+  padding: 10px 15px;
+  margin: 10px 0; /* Adds space between the points */
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  border-radius: 5px; /* Slightly rounded corners for each point */
+}
+
+.pickup-point:hover {
+  background-color: #e1e1e1; /* Light hover effect */
+  /* Optionally add a transform scale for a "lift" effect */
+  transform: scale(1.02);
+}

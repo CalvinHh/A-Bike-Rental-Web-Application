@@ -1,0 +1,75 @@
+.login-container {
+    background-color: rgba(22, 56, 58, 0.307); /* Semi-transparent white */
+    width: 50%; /* Or any width you prefer */
+    max-width: 400px; /* Maximum width */
+    margin: 0 auto; /* Center the box horizontally */
+    padding: 20px; /* Padding inside the box */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    position: absolute;
+    top: 50%; /* Position in the center vertically */
+    left: 50%; /* Position in the center horizontally */
+    transform: translate(-50%, -50%); /* Offset the box to the exact center */
+    text-align: center; /* Center text within the box */
+    color: #000000; /* Make the text color black */
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .input-focus:focus {
+    outline: none;
+    border: 2px solid #0056b3; /* Change color based on your theme */
+    box-shadow: 0 0 8px #c6bdbd69;
+  }
+  
+  button {
+    padding: 10px 20px;
+    background-color: #0056b3; /* Match this with your theme */
+    color: rgb(34, 78, 13);
+    border: none;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #003580;
+  }
+  
+  a {
+    color: #0056b3;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  input {
+    background-color: #887c7c;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #5d5b5bd6;
+  }
+  
+  a {
+    color: #0e2d4f;
+    text-decoration: none;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+  }
+  
+  input:focus {
+    outline: none;
+    border: 2px solid #0056b3; /* Change color based on your theme */
+    box-shadow: 0 0 8px #666666;
+  }
+  
+  
