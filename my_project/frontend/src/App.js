@@ -7,6 +7,7 @@ import SelectPickupPage from './pages/SelectPickupPage';
 import SelectBikePage from './pages/SelectBikePage';
 import ConfirmationPage from './pages/ConfirmationPage';
 import PaymentPage from './pages/PaymentPage';
+import MyBookingsPage from './pages/MyBookingsPage';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/select-bike" element={<SelectBikePage />} />
         <Route path="/confirm" element={<ConfirmationPage />} />
         <Route path="/pay" element={<PaymentPage />} />
+        <Route path="/bookings" element={<MyBookingsPage />} />
       </Routes>
     </Router>
   );

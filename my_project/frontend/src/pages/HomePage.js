@@ -9,7 +9,7 @@ function HomePage() {
         <div className="hero-overlay">
           <h1>Welcome to SurreyBikes.com</h1>
           <p>Your adventure starts here. Find the perfect bike to explore the city.</p>
-          <Link to="/my-bookings" className="btn btn-secondary">My Bookings</Link>
+          <Link to="/bookings" className="btn btn-secondary">My Bookings</Link>
           <Link to="/book" className="btn btn-primary">Book Now</Link>
         </div>
       </section>

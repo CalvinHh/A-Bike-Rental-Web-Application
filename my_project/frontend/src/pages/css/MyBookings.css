@@ -1,0 +1,16 @@
+/* MyBookings.css */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #91aeeca9;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #8c8ad88f;
+}
