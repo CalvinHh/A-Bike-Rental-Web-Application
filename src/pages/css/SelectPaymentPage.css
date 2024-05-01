@@ -1,0 +1,64 @@
+
+.payment-container {
+  background-color: rgba(255, 255, 255, 0.284); /* Semi-transparent white */
+  width: 50%; /* Or any width you prefer */
+  max-width: 400px; /* Maximum width */
+  margin: 0 auto; /* Center the box horizontally */
+  padding: 20px; /* Padding inside the box */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  position: absolute;
+  top: 50%; /* Position in the center vertically */
+  left: 50%; /* Position in the center horizontally */
+  transform: translate(-50%, -50%); /* Offset the box to the exact center */
+  text-align: center; /* Center text within the box */
+  color: #000; /* Make the text color black */
+}
+
+.payment-input {
+  margin-bottom: 15px; /* Space between input fields */
+  border: 1px solid #ccc; /* Border color for inputs */
+  border-radius: 4px; /* Slightly round the corners of the inputs */
+}
+
+.payment-button {
+  background-color: rgba(102, 4, 4, 0.953); /* Color for the button, can be adjusted */
+  color: white; /* Text color for the button */
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px; /* Adjust the font size as needed */
+}
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 10px;
+  }
+  
+  button {
+    padding: 10px 20px;
+    background-color: #ff4500;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #ff5714;
+  }
+  

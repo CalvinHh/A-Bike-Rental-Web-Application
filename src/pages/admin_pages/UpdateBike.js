@@ -1,0 +1,88 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+import '../css/UpdateBike.css';
+
+
+function UpdateBike() {
+  const [bikes, setBikes] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetchBikes();
+  }, []);
+
+  const fetchBikes = async () => {
+    try {
+      const response = await axios.get('http://127.0.0.1:8001/bikes/');
+      if (response.data.length === 0) {
+        console.log("No bikes found");
+      } else {
+        setBikes(response.data);
+      }
+    } catch (error) {
+      console.error('Error fetching bikes:', error);
+      alert('Failed to fetch bikes');
+    }
+  };
+
+  const handleDeleteBike = async (bikeId) => {
+    if (window.confirm('Are you sure you want to delete this bike?')) { // Confirmation dialog
+      try {
+        await axios.delete(`http://127.0.0.1:8001/bikes/${bikeId}`);
+        fetchBikes(); // Refresh the list after deletion
+      } catch (error) {
+        console.error('Error deleting bike:', error);
+        alert('Failed to delete bike');
+      }
+    }
+  };
+
+  return (
+    
+    <div className="update-bikes-page">
+      <h1>Bikes Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Bike ID</th>
+            <th>Model</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Condition</th>
+            <th>Price per Hour</th>
+            <th>Last Maintenance Date</th>
+            <th>Maintenance History</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bikes.length > 0 ? (
+            bikes.map((bike) => (
+              <tr key={bike.bike_id}>
+                <td>{bike.id}</td>
+                <td>{bike.model}</td>
+                <td>{bike.status}</td>
+                <td>{bike.location}</td>
+                <td>{bike.condition}</td>
+                <td>{bike.price_per_hour}</td>
+                <td>{bike.last_maintenance_date}</td>
+                <td>{bike.maintenance_history}</td>
+                <td>
+                  <button onClick={() => navigate(`/admin/edit-bike/${bike.id}`)}>Update</button>
+                  <button onClick={() => handleDeleteBike(bike.id)}>Delete</button>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="9" style={{ textAlign: "center" }}>No bikes found</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default UpdateBike;
