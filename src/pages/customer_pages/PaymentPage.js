@@ -1,5 +1,6 @@
 import React from 'react';
 import '../css/SelectPaymentPage.css';
+import Header from '../components/Header';
 
 function SelectPaymentPage() {
   const handlePayment = (e) => {
@@ -10,6 +11,7 @@ function SelectPaymentPage() {
 
   return (
     <div className="payment-container">
+      <Header />
       <h1>Payment</h1>
       <form onSubmit={handlePayment}>
         <div className="form-group">

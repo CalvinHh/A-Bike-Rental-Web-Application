@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import '../css/HomeAdmin.css';
+import AdminHeader from '../components/AdminHeader';
 
 function Home() {
   return (
     <div className="home-container">
+      <AdminHeader />
       <section className="hero-section">
         <div className="hero-overlay">
           <h1>Welcome to Admin System</h1>

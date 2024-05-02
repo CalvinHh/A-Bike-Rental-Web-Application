@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import "../css/AdminUserList.css";
 import EditUser from "./AdminEdituser"; // Import EditUser component
+import Modal from "./Modal";
+import CreateUser from "./AdminCreateuser";
+import AdminHeader from '../components/AdminHeader';
 
 function AdminUserList() {
   const [users, setUsers] = useState([]);
@@ -8,8 +11,8 @@ function AdminUserList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [editUserId, setEditUserId] = useState(null);
-
-  // Fetch users from the API when the component mounts
+  const [isCreateUserModalOpen, setIsCreateUserModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   useEffect(() => {
     setLoading(true);
     fetch("http://127.0.0.1:8000/users")
@@ -28,6 +31,11 @@ function AdminUserList() {
         setLoading(false);
       });
   }, []);
+
+  const toggleCreateUserModal = () => {
+    setIsCreateUserModalOpen(!isCreateUserModalOpen);
+    setIsModalOpen(!isModalOpen);
+  };
 
   // Filtered users based on search term
   const filteredUsers = searchTerm
@@ -60,10 +68,12 @@ function AdminUserList() {
 
   const handleEdit = (userId) => {
     setEditUserId(userId);
+    setIsModalOpen(true);
   };
 
   const handleCancelEdit = () => {
     setEditUserId(null);
+    setIsModalOpen(false);
   };
 
   const handleSaveEdit = (updatedUser) => {
@@ -97,6 +107,12 @@ function AdminUserList() {
     // Implement your logic to update user data here
   };
 
+  const createUserModal = isCreateUserModalOpen && (
+    <Modal isOpen={isCreateUserModalOpen} onClose={toggleCreateUserModal}>
+      <CreateUser />
+    </Modal>
+  );
+
   if (loading) {
     return <div>Loading...</div>;
   }
@@ -107,38 +123,43 @@ function AdminUserList() {
 
   return (
     <div>
-      <input
-        type="text"
-        placeholder="Search users..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
-      <table className="user-table">
-        <thead>
-          <tr>
-            <th>User ID</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Phone Number</th>
-            <th>Registration Date</th>
-            <th>Last Login</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredUsers.map((user) => (
-            <tr key={user.user_id}>
-              {editUserId === user.user_id ? (
-                <td colSpan="7">
-                  <EditUser
-                    user={user}
-                    onCancel={handleCancelEdit}
-                    onSave={handleSaveEdit}
-                    onUserUpdate={handleUserUpdate} // Pass handleUserUpdate function here
-                  />
-                </td>
-              ) : (
-                <>
+      <AdminHeader />
+      <div className="search-create-container">
+        <input
+          type="text"
+          placeholder="Search users..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+        <button onClick={toggleCreateUserModal}>Create User</button>
+      </div>
+
+      {isCreateUserModalOpen && (
+        <Modal isOpen={isCreateUserModalOpen} onClose={toggleCreateUserModal}>
+          <CreateUser />
+        </Modal>
+      )}
+
+      {/* Render the user table only when no modals are open */}
+      {!isCreateUserModalOpen && editUserId === null && (
+        <div className="table-container">
+          {" "}
+          {/* Add this container */}
+          <table className="user-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Registration Date</th>
+                <th>Last Login</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredUsers.map((user) => (
+                <tr key={user.user_id}>
                   <td>{user.user_id}</td>
                   <td>{user.username}</td>
                   <td>{user.email}</td>
@@ -153,12 +174,23 @@ function AdminUserList() {
                       Delete
                     </button>
                   </td>
-                </>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {editUserId !== null && (
+        <Modal isOpen={true} onClose={handleCancelEdit}>
+          <EditUser
+            user={users.find((user) => user.user_id === editUserId)}
+            onCancel={handleCancelEdit}
+            onSave={handleSaveEdit}
+            onUserUpdate={handleUserUpdate}
+          />
+        </Modal>
+      )}
     </div>
   );
 }

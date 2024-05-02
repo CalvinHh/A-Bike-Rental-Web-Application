@@ -29,12 +29,12 @@ function LoginPage() {
       // Fetch the list of users from the API
       const response = await fetch('http://127.0.0.1:8000/users/');
       const users = await response.json();
-
       // Validate if the user is available in the list
       const user = users.find(user => user.username === username);
       if (user) {
         // Username validated successfully
         console.log('User validated:', user);
+        sessionStorage.setItem('userId', user.user_id);
         navigate('/customer/home-customer'); // Navigate to Home Page
       } else {
         // Username validation failed

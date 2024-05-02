@@ -1,16 +1,29 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useLocation } from 'react-router-dom';
 import "../css/ReviewPage.css";
+import Header from '../components/Header';
 
 const baseURL = "http://127.0.0.1:8000/reviews/";
 
 function ReviewPage() {
+  const { state } = useLocation();
   const [newReview, setNewReview] = useState({
-    user_id: "",
-    bike_id: "",
-    rating: "",
-    comment: "",
-    review_date: new Date().toISOString().split("T")[0],
-  });
+        user_id: '',
+        bike_id: '',
+        rating: '',
+        comment: '',
+        review_date: new Date().toISOString().split("T")[0],
+    });
+
+    useEffect(() => {
+      if (state && state.userId && state.bike_id) { 
+          setNewReview(prev => ({
+              ...prev,
+              user_id: state.userId,
+              bike_id: state.bike_id
+          }));
+      }
+  }, [state]);
 
   const handleInputChange = (e) => {
     setNewReview({ ...newReview, [e.target.name]: e.target.value });
@@ -50,6 +63,7 @@ function ReviewPage() {
 
   return (
     <div className="review-page">
+      <Header />
       <h1>Write a Review</h1>
 
       <form onSubmit={handleSubmit} className="review-form">

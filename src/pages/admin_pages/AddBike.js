@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import '../css/AddBike.css';
+import AdminHeader from '../components/AdminHeader';
+
 function AddBike() {
   const { bikeId } = useParams();  // Capture the bike ID from URL if available
   const navigate = useNavigate();
@@ -65,6 +67,7 @@ function AddBike() {
 
   return (
     <div className="add-bike-container">
+      <AdminHeader />
       <h1>{bikeId ? 'Update Bike' : 'Add New Bike'}</h1>
       <form onSubmit={handleSubmit}>
         <div className="form-group">

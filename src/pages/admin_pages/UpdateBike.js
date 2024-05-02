@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import '../css/UpdateBike.css';
-
+import AdminHeader from '../components/AdminHeader';
 
 function UpdateBike() {
   const [bikes, setBikes] = useState([]);
@@ -41,6 +41,7 @@ function UpdateBike() {
   return (
     
     <div className="update-bikes-page">
+      <AdminHeader />
       <h1>Bikes Details</h1>
       <table>
         <thead>

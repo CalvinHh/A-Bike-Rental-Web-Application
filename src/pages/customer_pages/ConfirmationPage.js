@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import '../css/SelectConfirmationPage.css';
+import Header from '../components/Header';
 
 function SelectConfirmationPage() {
   const navigate = useNavigate();
@@ -12,6 +13,7 @@ function SelectConfirmationPage() {
 
   return (
     <div className="confirmation-container">
+      <Header />
       <h1>Booking Confirmation</h1>
       <div className="confirmation-details">
         <p>Pickup Point: <strong>{state?.bikes?.location || 'Not selected'}</strong></p>

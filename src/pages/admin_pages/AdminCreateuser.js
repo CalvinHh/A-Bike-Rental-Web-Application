@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "../css/AdminCreateuser.css";
+import AdminHeader from '../components/AdminHeader';
 
 function CreateUser() {
   // Helper function to format the current date as YYYY-MM-DD
@@ -67,6 +68,7 @@ function CreateUser() {
 
   return (
     <div className="form-container createuser-form">
+      <AdminHeader />
       <h1>Create New User</h1>
       <form onSubmit={handleSubmit}>
         {/* Full Name Field 

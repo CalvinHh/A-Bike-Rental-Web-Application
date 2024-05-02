@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import '../css/SelectBikePage.css';
+import Header from '../components/Header';
 
 function SelectBikePage() {
     const navigate = useNavigate();
@@ -39,6 +40,7 @@ function SelectBikePage() {
 
     return (
         <div className="bike-categories-container">
+            <Header />
             <h1>Select Bike Model</h1>
             <div className="category-buttons">
                 <button onClick={() => handleSelectModel('City Bike')}>City Bike</button>

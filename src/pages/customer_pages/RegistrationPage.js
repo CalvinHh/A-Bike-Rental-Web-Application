@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/RegistrationPage.css'; // Ensure your CSS path is correct
+import Header from '../components/Header';
 
 function RegistrationPage() {
   const navigate = useNavigate();
@@ -52,6 +53,7 @@ function RegistrationPage() {
 
   return (
     <div className="registration-container">
+      <Header />
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="username">Username:</label>

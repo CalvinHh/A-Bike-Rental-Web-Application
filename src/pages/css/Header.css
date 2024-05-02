@@ -1,0 +1,19 @@
+/* Header.css */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #f4f4f400;
+}
+
+.back-button,
+.logout-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.header-spacer {
+    flex-grow: 1;
+}

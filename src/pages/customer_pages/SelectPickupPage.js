@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/SelectPickupPoint.css'; // Ensure your CSS path is correct
+import Header from '../components/Header';
 
 function SelectPickupPoint() {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ function SelectPickupPoint() {
 
   return (
     <div className="select-pickup-container">
+      <Header />
       <h1>Select Pickup Point</h1>
       <div className="pickup-points-box">
         {pickupPoints.map((point) => (
