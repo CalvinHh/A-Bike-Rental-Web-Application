@@ -64,3 +64,51 @@ button {
 button:hover {
   background-color: #0056b3; /* Darker blue on hover */
 }
+
+.table-container {
+  max-width: 80%; /* or some other percentage/fixed value, e.g., 600px */
+  margin: 0 auto; /* centers the div */
+  padding: 20px; /* optional, adds some space inside the container */
+  border-radius: 10px;
+}
+
+.user-table {
+  width: 100%;
+  box-sizing: border-box;
+  border-collapse: collapse;
+  background-color: #fbf8f8;
+  border-radius: 10px;
+}
+
+/* Update responsive styles if needed */
+@media screen and (max-width: 600px) {
+  .table-container {
+    width: 100%; /* Full width in mobile view */
+    padding: 10px; /* Reduce padding on smaller screens */
+  }
+
+  /* ... other responsive styles */
+}
+.search-create-container {
+  display: flex;
+  justify-content: center; /* This centers the search bar horizontally */
+  align-items: center;
+  padding: 20px 0; /* Add some padding at the top and bottom */
+  position: relative; /* Use relative positioning */
+  top: 0; /* At the top of the viewport */
+  left: 50%; /* Centered horizontally */
+  transform: translateX(-50%); /* Offset by half the width of the container */
+  width: 100%; /* Take the full width of the container */
+  max-width: 600px;
+}
+
+/* You might also want to center the button next to the search bar, this will make sure they are aligned in the middle */
+button {
+  margin-left: 8px; /* Space out the button from the search bar */
+}
+
+/* Ensure input field takes the necessary width */
+input[type="text"] {
+  flex-grow: 1; /* Allow the input to grow and fill space */
+  margin-right: 8px; /* Provide space between the input and the button */
+}
