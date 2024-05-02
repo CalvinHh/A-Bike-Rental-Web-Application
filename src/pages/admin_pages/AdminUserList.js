@@ -3,7 +3,10 @@ import "../css/AdminUserList.css";
 import EditUser from "./AdminEdituser"; // Import EditUser component
 import Modal from "./Modal";
 import CreateUser from "./AdminCreateuser";
+<<<<<<< HEAD
 import AdminHeader from '../components/AdminHeader';
+=======
+>>>>>>> fb48a003489732a6a604db94f5148619f57bc2c9
 
 function AdminUserList() {
   const [users, setUsers] = useState([]);
@@ -123,7 +126,10 @@ function AdminUserList() {
 
   return (
     <div>
+<<<<<<< HEAD
       <AdminHeader />
+=======
+>>>>>>> fb48a003489732a6a604db94f5148619f57bc2c9
       <div className="search-create-container">
         <input
           type="text"
