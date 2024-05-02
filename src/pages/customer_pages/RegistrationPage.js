@@ -43,7 +43,7 @@ function RegistrationPage() {
         throw new Error('Network response was not ok');
       }
 
-      navigate('/customer/home'); // Navigate to Home Page on successful registration
+      navigate('/customer/home-customer'); // Navigate to Home Page on successful registration
     } catch (error) {
       console.error('Error registering user:', error);
       alert('Error registering user. Please try again.');
