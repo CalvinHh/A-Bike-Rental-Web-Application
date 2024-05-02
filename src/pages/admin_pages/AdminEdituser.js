@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import "../css/AdminEditUser.css";
+import AdminHeader from '../components/AdminHeader';
 
 function EditUser({ user, onSave, onCancel }) {
   const [editedUser, setEditedUser] = useState({ ...user });
@@ -21,8 +23,9 @@ function EditUser({ user, onSave, onCancel }) {
   // ... editedUser, handleInputChange, handleCheckboxChange, handleSubmit remain unchanged ...
 
   return (
-    <div>
-      <h2>Edit User</h2>
+    <div className="edit-user-container">
+      <AdminHeader />
+      <h2 className="edit-user-header">Edit User</h2>
       <form onSubmit={handleSubmit}>
         {/* User ID */}
         <div className="edit-user-form-group">
