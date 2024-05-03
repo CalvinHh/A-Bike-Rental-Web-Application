@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../css/AdminUserList.css";
 import EditUser from "./AdminEdituser"; // Import EditUser component
 import Modal from "./Modal";
-import CreateUser from "./AdminCreateuser";
-import AdminHeader from '../components/AdminHeader';
+import AdminHeader from "../components/AdminHeader";
 
 function AdminUserList() {
   const [users, setUsers] = useState([]);
@@ -32,9 +31,24 @@ function AdminUserList() {
       });
   }, []);
 
-  const toggleCreateUserModal = () => {
-    setIsCreateUserModalOpen(!isCreateUserModalOpen);
-    setIsModalOpen(!isModalOpen);
+  const fetchUserList = () => {
+    setLoading(true);
+    fetch("http://127.0.0.1:8000/users")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setUsers(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("There was an error:", error);
+        setError(error.message);
+        setLoading(false);
+      });
   };
 
   // Filtered users based on search term
@@ -107,20 +121,6 @@ function AdminUserList() {
     // Implement your logic to update user data here
   };
 
-  const createUserModal = isCreateUserModalOpen && (
-    <Modal isOpen={isCreateUserModalOpen} onClose={toggleCreateUserModal}>
-      <CreateUser />
-    </Modal>
-  );
-
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
-
   return (
     <div>
       <AdminHeader />
@@ -131,53 +131,48 @@ function AdminUserList() {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <button onClick={toggleCreateUserModal}>Create User</button>
       </div>
-
-      {isCreateUserModalOpen && (
-        <Modal isOpen={isCreateUserModalOpen} onClose={toggleCreateUserModal}>
-          <CreateUser />
-        </Modal>
-      )}
 
       {/* Render the user table only when no modals are open */}
       {!isCreateUserModalOpen && editUserId === null && (
         <div className="table-container">
           {" "}
           {/* Add this container */}
-          <table className="user-table">
-            <thead>
-              <tr>
-                <th>User ID</th>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Phone Number</th>
-                <th>Registration Date</th>
-                <th>Last Login</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredUsers.map((user) => (
-                <tr key={user.user_id}>
-                  <td>{user.user_id}</td>
-                  <td>{user.username}</td>
-                  <td>{user.email}</td>
-                  <td>{user.phone_number}</td>
-                  <td>{user.registration_date}</td>
-                  <td>{user.last_login}</td>
-                  <td>
-                    <button onClick={() => handleEdit(user.user_id)}>
-                      Edit
-                    </button>
-                    <button onClick={() => handleDelete(user.user_id)}>
-                      Delete
-                    </button>
-                  </td>
+          <div className="user-table">
+            <table className="user-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Phone Number</th>
+                  <th>Registration Date</th>
+                  <th>Last Login</th>
+                  <th>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {filteredUsers.map((user) => (
+                  <tr key={user.user_id}>
+                    <td>{user.user_id}</td>
+                    <td>{user.username}</td>
+                    <td>{user.email}</td>
+                    <td>{user.phone_number}</td>
+                    <td>{user.registration_date}</td>
+                    <td>{user.last_login}</td>
+                    <td>
+                      <button onClick={() => handleEdit(user.user_id)}>
+                        Edit
+                      </button>
+                      <button onClick={() => handleDelete(user.user_id)}>
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
