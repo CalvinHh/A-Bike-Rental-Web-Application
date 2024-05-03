@@ -1,8 +1,16 @@
+.add-bike-container {
+  /*width: 100%; Adjusts the container to full width of its parent element*/
+  max-width: 1200px; /* Sets a maximum width to ensure it does not become too wide on larger screens */
+  max-height: 50%;
+  margin: -95px auto; /* Centers the container horizontally */
+  padding: 10px; /* Adds padding inside the container for spacing around the content */
+}
+
 .form-container {
     background-color: rgba(255, 255, 255, 0.85); /* Slightly increased transparency for a lighter look */
     border-radius: 10px;
     padding: 10px; /* Further reduced padding for a shorter look */
-    width: 130%; /* Increased width beyond the container's bounds, adjust accordingly */
+    width: 150%; /* Increased width beyond the container's bounds, adjust accordingly */
     margin: 10px auto; /* Reduced margin to pull the form closer to the container's edges */
     box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1); /* Enhanced shadow for better visibility */
   }
@@ -15,6 +23,7 @@
   .form-group textarea {
     width: calc(100% - 24px); /* Adjust width calculation to ensure inputs fit well */
     padding: 6px; /* Reduced padding for input and textarea */
+    color: black; /* Sets the text color to black */
   }
   
   .form-button {

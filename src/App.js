@@ -31,9 +31,10 @@ function App() {
         <Route path="/customer/bookings" element={<MyBookingsPage />} />
         <Route path="/customer/reviews" element={<ReviewPage />} />
         <Route path="/admin/home-admin" element={<HomeAdmin />} />
-        <Route path="/admin/add-bike" element={<AddBike />} />
+        
         <Route path="/admin/update-bike" element={<UpdateBike />} />
-        <Route path="/admin/edit-bike/:bikeId" element={<AddBike />} />
+        <Route path="/admin/bikes" element={<UpdateBike />} />
+
         <Route path="/admin/create-user" element={<AdminCreateUser />} />
         <Route path="/admin/edit-user/:userId" element={<AdminEditUser />} />
         <Route path="/admin/user-list" element={<AdminUserList />} />

@@ -3,8 +3,10 @@
     max-height: 500px; /* Adjust height as necessary */
     overflow: auto;  /*Enables both horizontal and vertical scrolling */
     /*border: 1px solid #ccc;  Optional: adds border for visibility */
-    padding: 10px;  /*Provides some spacing inside the container */
+    padding: 77px;  /*Provides some spacing inside the container */
+    padding-right: 30px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Optional: adds shadow for better visibility */
+    
 }
 
 table {
@@ -25,11 +27,18 @@ thead th {
     background-color: #fff;
     position: sticky;
     top: 0; /* Adjust this if your table's header is not aligning properly at the top */
-    z-index: 10;
+     
+    
 }
 
 @media (max-width: 600px) {
     .update-bikes-page {
         max-height: 300px; /* Smaller height on mobile devices */
     }
+}
+
+.add-bike-button-container {
+    width: 100%; /* Ensures the div takes full width of its parent */
+    text-align: center; /* Centers the button inside the div */
+    margin-top: 20px; /* Adds space above the button */
 }
