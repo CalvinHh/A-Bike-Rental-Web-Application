@@ -1,21 +1,23 @@
 .login-container {
-    background-color: rgba(22, 56, 58, 0.307); 
-    width: 50%; 
-    max-width: 400px; 
-    margin: 0 auto; 
-    padding: 20px; 
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    position: absolute;
-    top: 50%;
-    left: 50%; 
-    transform: translate(-50%, -50%); 
-    text-align: center; 
-    color: #000000;
+  background-color: rgba(22, 56, 58, 0.307); 
+  width: 50%; 
+  max-width: 400px; 
+  margin: 0 auto; 
+  padding: 20px; 
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 50%;
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+  text-align: center; 
+  color: #000000;
+
   }
   
   .form-group {
     margin-bottom: 15px;
+    width: 100%;
   }
   
   .input-focus:focus {
@@ -25,12 +27,14 @@
   }
   
   button {
-    padding: 10px 20px;
+    width: calc(100% - 20px); /* Make button width same as input - padding */
+    padding: 10px 10px;
     background-color: #0056b3; 
-    color: rgb(34, 78, 13);
+    color: white; /* Changed color for better contrast and visibility */
     border: none;
     cursor: pointer;
-  }
+    box-sizing: border-box;
+}
   
   button:hover {
     background-color: #003580;
@@ -55,7 +59,8 @@
     padding: 10px;
     margin-bottom: 10px;
     border: 1px solid #5d5b5bd6;
-  }
+    box-sizing: border-box;
+}
   
   a {
     color: #0e2d4f;
@@ -71,5 +76,6 @@
     border: 2px solid #0056b3; 
     box-shadow: 0 0 8px #666666;
   }
-  
+
+
   
