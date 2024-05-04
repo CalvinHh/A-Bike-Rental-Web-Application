@@ -55,7 +55,7 @@ function BikeSelectionPage() {
             </select>
             <div className="bike-cards-container">
                 {filteredBikes.map((bike) => (
-                    <div key={bike.id} className="bike-card" onClick={() => handleBikeSelect(bike)}>
+                    <div key={bike.id} className={`bike-card ${bike.model.includes("Electric") ? 'electric-bike' : 'city-bike'}`} onClick={() => handleBikeSelect(bike)}>
                         <img src={`/${bike.model.replace(/\s+/g, '_').toLowerCase()}.jpeg`} alt={bike.model} />
                         <div className="bike-details">
                             <h3>{bike.model}</h3>
