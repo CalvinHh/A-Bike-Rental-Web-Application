@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import '../css/HomePage.css'; // Ensure your CSS path is correct
+import '../css/HomePage.css';
 import Header from '../components/Header';
 
 function HomePage() {
@@ -11,13 +11,11 @@ function HomePage() {
         <div className="hero-overlay">
           <h1>Welcome to SurreyBikes.com</h1>
           <p>Your adventure starts here. Find the perfect bike to explore the city.</p>
-          <Link to="/customer/book" className="btn btn-primary">Book Now</Link>
+          <Link to="/customer/bike-select" className="btn btn-primary">Book Now</Link>
           <Link to="/customer/bookings" className="btn btn-secondary">My Bookings</Link>
         </div>
       </section>
-      {/* Other content sections */}
       <footer className="footer">
-        {/* Simplified footer content */}
       </footer>
     </div>
   );

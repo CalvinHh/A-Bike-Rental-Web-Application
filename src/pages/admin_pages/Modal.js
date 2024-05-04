@@ -7,7 +7,7 @@ function Modal({ isOpen, onClose, children }) {
 
   return (
     <div className="modal-overlay">
-      <div className="modal-content">
+      <div className="modal-content-modal">
         <button className="modal-close-button" onClick={onClose}>
           &times;
         </button>

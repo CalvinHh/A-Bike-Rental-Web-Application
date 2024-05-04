@@ -26,7 +26,39 @@ input[type="text"] {
   width: 300px; /* Fixed width */
   border-radius: 4px;
   border: 1px solid #ccc; /* Light grey border */
+  background-color: white;
 }
+
+input[type="email"] {
+  padding: 8px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  width: 300px; /* Fixed width */
+  border-radius: 4px;
+  border: 1px solid #ccc; /* Light grey border */
+  background-color: white;
+}
+
+input[type="password"] {
+  padding: 8px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  width: 300px; /* Fixed width */
+  border-radius: 4px;
+  border: 1px solid #ccc; /* Light grey border */
+  background-color: white;
+}
+
+input[type="date"] {
+  padding: 8px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  width: 300px; /* Fixed width */
+  border-radius: 4px;
+  border: 1px solid #ccc; /* Light grey border */
+  background-color: white;
+}
+
 .user-table {
   width: 100%;
   border-collapse: collapse; /* Makes borders look single and neat */
@@ -63,4 +95,26 @@ button {
 
 button:hover {
   background-color: #0056b3; /* Darker blue on hover */
+}
+.table-container {
+  width: 80%;      /* Width of the container */
+  margin: 20px auto; /* Vertical spacing and horizontal centering */
+  padding: 0 10px;  /* Padding to ensure the content doesn't touch the edges */
+  box-sizing: border-box; /* Ensures the padding doesn't affect the actual width */
+}
+.search-create-container {
+  display: flex; /* Use flexbox to center children */
+  justify-content: center; /* Center children horizontally */
+  align-items: center; /* Center children vertically */
+  height: 100px; /* Or any height you want */
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+input[type="text"] {
+  padding: 8px;
+  width: 300px; /* Or any width you prefer */
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: white;
 }

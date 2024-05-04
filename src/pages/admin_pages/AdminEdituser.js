@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "../css/AdminEditUser.css";
-import AdminHeader from '../components/AdminHeader';
 
 function EditUser({ user, onSave, onCancel }) {
   const [editedUser, setEditedUser] = useState({ ...user });
@@ -24,7 +23,6 @@ function EditUser({ user, onSave, onCancel }) {
 
   return (
     <div className="edit-user-container">
-      <AdminHeader />
       <h2 className="edit-user-header">Edit User</h2>
       <form onSubmit={handleSubmit}>
         {/* User ID */}
@@ -34,7 +32,6 @@ function EditUser({ user, onSave, onCancel }) {
 
         {/* Username */}
         <div className="edit-user-form-group">
-          <label className="edit-user-label">Username:</label>
           <input
             type="text"
             name="username"
@@ -46,7 +43,6 @@ function EditUser({ user, onSave, onCancel }) {
 
         {/* Email */}
         <div className="edit-user-form-group">
-          <label className="edit-user-label">Email:</label>
           <input
             type="email"
             name="email"
@@ -58,7 +54,6 @@ function EditUser({ user, onSave, onCancel }) {
 
         {/* Phone Number */}
         <div className="edit-user-form-group">
-          <label className="edit-user-label">Phone Number:</label>
           <input
             type="text"
             name="phone_number"
