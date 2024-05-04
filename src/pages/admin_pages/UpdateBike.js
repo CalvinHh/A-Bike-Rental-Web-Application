@@ -9,6 +9,7 @@ function UpdateBike() {
   const [bikes, setBikes] = useState([]);
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [selectedBike, setSelectedBike] = useState(null);
+  const [searchId, setSearchId] = useState('');
  
   useEffect(() => {
     fetchBikes();
@@ -17,11 +18,7 @@ function UpdateBike() {
   const fetchBikes = async () => {
     try {
       const response = await axios.get('http://127.0.0.1:8001/bikes/');
-      if (response.data.length === 0) {
-        console.log("No bikes found");
-      } else {
-        setBikes(response.data);
-      }
+      setBikes(response.data);
     } catch (error) {
       console.error('Error fetching bikes:', error);
       alert('Failed to fetch bikes');
@@ -36,14 +33,14 @@ function UpdateBike() {
   const closeModal = () => {
     setModalIsOpen(false);
     setSelectedBike(null);
-    fetchBikes(); // Refresh the list after modal close
+    fetchBikes();
   };
  
   const handleDeleteBike = async (bikeId) => {
     if (window.confirm('Are you sure you want to delete this bike?')) {
       try {
         await axios.delete(`http://127.0.0.1:8001/bikes/${bikeId}`);
-        fetchBikes(); // Refresh the list after deletion
+        fetchBikes();
       } catch (error) {
         console.error('Error deleting bike:', error);
         alert('Failed to delete bike');
@@ -56,6 +53,15 @@ function UpdateBike() {
       <AdminHeader />
       <div className="update-bikes-page">
         <h1>Bikes Details</h1>
+        <div className="search-container">
+          <input
+            type="number"
+            placeholder="Search by Bike ID"
+            value={searchId}
+            onChange={(e) => setSearchId(e.target.value)}
+            className="search-input"
+          />
+        </div>
         <table>
           <thead>
             <tr>
@@ -71,7 +77,7 @@ function UpdateBike() {
             </tr>
           </thead>
           <tbody>
-            {bikes.length > 0 ? bikes.map((bike) => (
+            {bikes.filter(bike => bike.id.toString().includes(searchId) || searchId === '').map((bike) => (
               <tr key={bike.id}>
                 <td>{bike.id}</td>
                 <td>{bike.model}</td>
@@ -86,16 +92,12 @@ function UpdateBike() {
                   <button onClick={() => handleDeleteBike(bike.id)}>Delete</button>
                 </td>
               </tr>
-            )) : (
-              <tr>
-                <td colSpan="9" style={{ textAlign: "center" }}>No bikes found</td>
-              </tr>
-            )}
+            ))}
           </tbody>
         </table>
       </div>
       <div className="add-bike-button-container">
-        <button onClick={openModal}>Add Bike</button>
+        <button onClick={() => openModal()}>Add New Bike</button>
       </div>
       <Modal isOpen={modalIsOpen} onRequestClose={closeModal} ariaHideApp={false} style={{
         content: {
@@ -110,6 +112,7 @@ function UpdateBike() {
         <AddBike bike={selectedBike} closeModal={closeModal} />
       </Modal>
     </div>
-);
+  );
 }
+ 
 export default UpdateBike;

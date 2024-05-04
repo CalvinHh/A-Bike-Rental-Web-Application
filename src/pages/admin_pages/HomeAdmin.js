@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import '../css/HomeAdmin.css';
 import AdminHeader from '../components/AdminHeader';
+import RentalStats from './RentalStats';  // Import the RentalStats component
 
 function Home() {
   return (
@@ -13,11 +14,11 @@ function Home() {
           <p>This is a restricted site for the admins of SurreyBikes.com</p>
           <Link to="/admin/update-bike" className="btn"><button>Bike Management</button></Link>
           <Link to="/admin/user-list" className="btn"><button>User Management</button></Link>
+          <Link className="btn"><button>Location Management</button></Link>
         </div>
       </section>
-      {/* Other content sections */}
+      <RentalStats />  {/* Add the RentalStats component here */}
       <footer className="footer">
-        {/* Simplified footer content */}
       </footer>
     </div>
   );

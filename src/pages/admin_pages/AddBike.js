@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import '../css/AddBike.css';
 import AdminHeader from '../components/AdminHeader';
 
 function AddBike({ bike, closeModal }) {
-  const { bikeId } = useParams();  // Capture the bike ID from URL if available, not used directly if bike prop is used
   const navigate = useNavigate();
+  // Dropdown options
+  const models = ['Select model','City Bike', 'Electric Bike', 'Mountain Bike', 'Hybrid Bike'];
+  const statuses = ['Select status','Available', 'Booked', 'Maintenance', 'Out of Service'];
+  const locations = ['Select Location','AP Plaza', 'Central Distribution Centre', 'IFH Lab', 'Stag Hill Reception', 'Duke of Kent'];
+  const conditions = ['Select Condition','New', 'Good', 'Fair', 'Poor'];
  
   // State for form fields
   const [form, setForm] = useState({
@@ -19,32 +23,20 @@ function AddBike({ bike, closeModal }) {
     maintenance_history: ''
   });
  
-  // Effect to set form state when bike prop changes (for editing)
   useEffect(() => {
     if (bike) {
       setForm({
-        model: bike.model,
-        status: bike.status,
-        location: bike.location,
-        condition: bike.condition,
+        model: bike.model || 'Select model',
+        status: bike.status || 'Select status',
+        location: bike.location || 'Select location',
+        condition: bike.condition || 'Select condition',
         price_per_hour: bike.price_per_hour,
         last_maintenance_date: bike.last_maintenance_date,
         maintenance_history: bike.maintenance_history
       });
-    } else {
-      setForm({
-        model: '',
-        status: '',
-        location: '',
-        condition: '',
-        price_per_hour: '',
-        last_maintenance_date: '',
-        maintenance_history: ''
-      });
     }
   }, [bike]);
  
-  // Handle form field changes
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm(prevForm => ({
@@ -53,11 +45,14 @@ function AddBike({ bike, closeModal }) {
     }));
   };
  
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const url = bike ? `http://127.0.0.1:8001/bikes/${bike.id}` : 'http://127.0.0.1:8001/bikes/';
-    const method = bike ? 'PUT' : 'POST';
+    if (form.model === 'Select model' || form.status === 'Select status' || form.location === 'Select location' || form.condition === 'Select condition') {
+      alert('Please select all required fields.');
+      return;
+    }
+    const url = bike && bike.id ? `http://127.0.0.1:8001/bikes/${bike.id}` : 'http://127.0.0.1:8001/bikes/';
+    const method = bike && bike.id ? 'PUT' : 'POST';
  
     try {
       const response = await axios({
@@ -68,10 +63,8 @@ function AddBike({ bike, closeModal }) {
       });
  
       if (response.status === 200 || response.status === 201) {
-        closeModal();  // Close modal on successful operation
-        if (!bike) {
-          navigate('/admin/bikes'); // Redirect to bikes list after adding new bike
-        }
+        closeModal();
+        navigate('/admin/bikes');
       } else {
         throw new Error('Submission failed');
       }
@@ -84,23 +77,37 @@ function AddBike({ bike, closeModal }) {
   return (
     <div className="add-bike-container">
       <AdminHeader />
-      <h1>{bike ? 'Update Bike' : 'Add New Bike'}</h1>
+      <h1>{bike && bike.id ? 'Update Bike' : 'Add New Bike'}</h1>
+      {bike && bike.id && (
+        <div className="form-group">
+          <label htmlFor="bikeId">Bike ID:</label>
+          <input type="text" id="bikeId" value={bike.id} readOnly className="input-field" />
+        </div>
+      )}
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="model">Model:</label>
-          <input type="text" id="model" name="model" value={form.model} onChange={handleChange} required className="input-field" />
+          <select id="model" name="model" value={form.model} onChange={handleChange} required className="input-field">
+            {models.map(model => <option key={model} value={model}>{model}</option>)}
+          </select>
         </div>
         <div className="form-group">
           <label htmlFor="status">Status:</label>
-          <input type="text" id="status" name="status" value={form.status} onChange={handleChange} required className="input-field" />
+          <select id="status" name="status" value={form.status} onChange={handleChange} required className="input-field">
+            {statuses.map(status => <option key={status} value={status}>{status}</option>)}
+          </select>
         </div>
         <div className="form-group">
           <label htmlFor="location">Location:</label>
-          <input type="text" id="location" name="location" value={form.location} onChange={handleChange} required className="input-field" />
+          <select id="location" name="location" value={form.location} onChange={handleChange} required className="input-field">
+            {locations.map(location => <option key={location} value={location}>{location}</option>)}
+          </select>
         </div>
         <div className="form-group">
           <label htmlFor="condition">Condition:</label>
-          <input type="text" id="condition" name="condition" value={form.condition} onChange={handleChange} required className="input-field" />
+          <select id="condition" name="condition" value={form.condition} onChange={handleChange} required className="input-field">
+            {conditions.map(condition => <option key={condition} value={condition}>{condition}</option>)}
+          </select>
         </div>
         <div className="form-group">
           <label htmlFor="price_per_hour">Price Per Hour:</label>

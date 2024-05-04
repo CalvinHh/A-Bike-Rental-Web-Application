@@ -1,0 +1,11 @@
+.charts-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.charts-container div {
+    width: 45%; /* Adjust the width as needed to make room for both charts */
+    background-color: rgba(250, 253, 255, 0.966);
+}
