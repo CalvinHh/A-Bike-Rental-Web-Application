@@ -1,8 +1,8 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import '../css/HomeAdmin.css';
-import AdminHeader from '../components/AdminHeader';
-import RentalStats from './RentalStats';  // Import the RentalStats component
+import React from "react";
+import { Link } from "react-router-dom";
+import "../css/HomeAdmin.css";
+import AdminHeader from "../components/AdminHeader";
+import RentalStats from "./RentalStats"; // Import the RentalStats component
 
 function Home() {
   return (
@@ -12,14 +12,29 @@ function Home() {
         <div className="hero-overlay">
           <h1>Welcome to Admin System</h1>
           <p>This is a restricted site for the admins of SurreyBikes.com</p>
-          <Link to="/admin/update-bike" className="btn"><button>Bike Management</button></Link>
-          <Link to="/admin/user-list" className="btn"><button>User Management</button></Link>
-          <Link className="btn"><button>Location Management</button></Link>
+          <div className="features">
+            <div className="feature">
+              <Link to="/admin/update-bike" className="btn card">
+                <span>Bike Management</span>
+              </Link>
+            </div>
+            <div className="feature">
+              <Link to="/admin/user-list" className="btn card">
+                <span>User Management</span>
+              </Link>
+            </div>
+            <div className="feature">
+              <Link to="#" className="btn card">
+                {" "}
+                {/* Replace # with your actual link */}
+                <span>Location Management</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
-      <RentalStats />  {/* Add the RentalStats component here */}
-      <footer className="footer">
-      </footer>
+      <RentalStats />
+      <footer className="footer"></footer>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../css/LoginPage.css'; // Ensure your CSS path is correct
+import '../css/LoginPage.css';
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -26,20 +26,17 @@ function LoginPage() {
     } else {
       console.log('Login attempt with:', username, password);
 
-      // Fetch the list of users from the API
-      const response = await fetch('http://127.0.0.1:8000/users/');
-      const users = await response.json();
-      // Validate if the user is available in the list
-      const user = users.find(user => user.username === username);
-      if (user) {
-        // Username validated successfully
+      const response = await fetch(`http://127.0.0.1:8000/users/${encodeURIComponent(username)}`);
+      const user = await response.json();
+
+      if (user.username === username) {
         console.log('User validated:', user);
         sessionStorage.setItem('userId', user.user_id);
-        navigate('/customer/home-customer'); // Navigate to Home Page
+        sessionStorage.setItem('username', username);  // Store username in sessionStorage
+        navigate('/customer/home-customer');  // Navigate to Home Page
       } else {
-        // Username validation failed
-        console.error('Invalid username');
-        alert('Invalid username');
+        console.error('Invalid username or password');
+        alert('Invalid username or password');
       }
     }
   };
@@ -47,31 +44,33 @@ function LoginPage() {
   return (
     <div className="login-container">
       <form onSubmit={handleSubmit}>
-        <div className="form-group">
+        <div className="input-full-width">
           <label htmlFor="username">Username</label>
-          <input 
-            type="text" 
-            id="username" 
+          <input
+            type="text"
+            id="username"
             aria-label="Username"
-            value={username} 
+            value={username}
             onChange={(e) => setUsername(e.target.value)}
-            required 
-            className="input-focus"
+            required
+            className="input-focus input-full-width"
           />
         </div>
-        <div className="form-group">
+        <div className="input-full-width">
           <label htmlFor="password">Password</label>
-          <input 
-            type="password" 
-            id="password" 
+          <input
+            type="password"
+            id="password"
             aria-label="Password"
-            value={password} 
+            value={password}
             onChange={(e) => setPassword(e.target.value)}
-            required 
-            className="input-focus"
+            required
+            className="input-focus input-full-width"
           />
         </div>
-        <button type="submit">Sign In</button>
+        <button type="submit" className="button-small">
+          Sign In
+        </button>
         <p>
           Not yet registered? <a href="/customer/register">Register</a>
         </p>
