@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import "../css/AdminUserList.css";
 import EditUser from "./AdminEdituser"; // Import EditUser component
 import Modal from "./Modal";
@@ -123,11 +123,12 @@ function AdminUserList() {
   };
 
   return (
-    <div>
+    <div className="sticky-header">
       <AdminHeader />
       <div className="search-create-container">
         <input
           type="text"
+          className="search-input"
           placeholder="Search users..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -166,9 +167,9 @@ function AdminUserList() {
                       <button onClick={() => handleEdit(user.user_id)}>
                         Edit
                       </button>
-                      <button onClick={() => handleDelete(user.user_id)}>
+                      {/*}  <button onClick={() => handleDelete(user.user_id)}>
                         Delete
-                      </button>
+                </button>*/}
                     </td>
                   </tr>
                 ))}

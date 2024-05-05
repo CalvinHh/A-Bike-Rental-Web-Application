@@ -1,67 +1,120 @@
-.update-bikes-page {
-    width: 100%;  /* Adjust width as necessary */
-    max-height: 500px; /* Adjust height as necessary */
-    overflow: auto;  /*Enables both horizontal and vertical scrolling */
-    /*border: 1px solid #ccc;  Optional: adds border for visibility */
-    padding: 77px;  /*Provides some spacing inside the container */
-    padding-right: 30px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Optional: adds shadow for better visibility */
-   
+/* UpdateBike.css - Full Styles including table, search input, and button containers */
+
+.table-wrapper {
+    margin: 10px 70px 70px;
+    box-shadow: 0px 35px 50px rgba(0, 0, 0, 0.2);
 }
- 
-table {
-    width: 100%; /* Ensures the table fills the container */
-    table-layout: auto; /* Optional: helps with column width consistency */
-    border-collapse: collapse; /* Improves appearance by merging border lines */
-    background-color: #fbf8f8ce;
+
+.user-table {
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: normal;
+    border: none;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    white-space: nowrap;
+    background-color: white;
 }
- 
-tbody {
-   
-        max-height: 440px; /* Adjust based on your actual header height */
-        /*overflow: auto;
-   
+
+.user-table th, .user-table td {
+    text-align: center;
+    padding: 8px;
+    border-right: 1px solid #f8f8f8;
 }
- 
- 
-th, td {
-    padding: 8px; /* Provides padding inside cells */
-    text-align: left;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap; /* Prevents text from wrapping */
-    position: relative;
+
+.user-table thead th {
+    color: #ffffff;
+    background: #4FC3A1;  /* Green background for all header cells */
 }
- 
-thead th {
-    background-color: #d8f0f4;
-    /*position: sticky;
-    top: 0; /* Adjust this if your table's header is not aligning properly at the top */
-     
-   
+
+.user-table thead th:nth-child(odd) {
+    background: #324960;  /* Blue background for odd header cells */
 }
- 
-@media (max-width: 600px) {
-    .update-bikes-page {
-        max-height: 300px; /* Smaller height on mobile devices */
+
+.user-table tr:nth-child(even) {
+    background: #F8F8F8; /* Zebra striping for rows */
+}
+
+@media (max-width: 767px) {
+    .user-table {
+        display: block;
+        width: 100%;
+    }
+    .table-wrapper:before {
+        content: "Scroll horizontally >";
+        display: block;
+        text-align: right;
+        font-size: 11px;
+        color: white;
+        padding: 0 0 10px;
+    }
+    .user-table thead, .user-table tbody, .user-table thead th {
+        display: block;
+    }
+    .user-table thead th:last-child {
+        border-bottom: none;
+    }
+    .user-table thead {
+        float: left;
+    }
+    .user-table tbody {
+        width: auto;
+        position: relative;
+        overflow-x: auto;
+    }
+    .user-table td, .user-table th {
+        padding: 20px .625em .625em .625em;
+        height: 60px;
+        vertical-align: middle;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        width: 120px;
+        font-size: 13px;
+        text-overflow: ellipsis;
+    }
+    .user-table thead th {
+        text-align: left;
+        border-bottom: 1px solid #f7f7f9;
+    }
+    .user-table tbody tr {
+        display: table-cell;
     }
 }
- 
-.add-bike-button-container {
-    width: 100%; /* Ensures the div takes full width of its parent */
-    text-align: center; /* Centers the button inside the div */
-    margin-top: 20px; /* Adds space above the button */
-}
- 
+
+/* Styles for search and add new bike button containers */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    margin: 20px auto; /* Centers the container itself horizontally */
+    width: 50%; /* or 100% depending on desired effect */
+  }
+
 .search-input {
-    font-family: 'Arial', sans-serif;  /* Change the font family */
-    font-size: 16px;                   /* Set the font size */
-    font-weight: normal;               /* Adjust the font weight */
-    color: #080808;                       /* Set the text color */
-    padding: 8px;                      /* Add some padding for better text visibility */
-    padding-right: 0px;
-    border: 1px solid #040404;            /* Optional: Adds a border */
-    border-radius: 4px;                /* Optional: Rounds the corners */
-    background-color: #fff;
-    width: 20%;
+    flex-grow: 1;
+    margin-right: 20px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #ffffff;
+}
+
+.add-bike-button-container {
+    margin-top: 2px;
+}
+
+button {
+    padding: 6px 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
 }

@@ -1,66 +1,76 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import '../css/MyBookings.css';
-import AdminHeader from '../components/AdminHeader';
-import moment from 'moment';  // Ensure moment is installed via npm install moment
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import "../css/MyBookings.css"; // Ensure CSS is properly linked
+import AdminHeader from "../components/AdminHeader";
+import moment from "moment"; // Make sure moment is installed via npm
 
 function AdminBookings() {
-    const [bookings, setBookings] = useState([]);
-    const navigate = useNavigate();
-    
-    useEffect(() => {
-        const fetchBookings = async () => {
-            const response = await fetch('http://127.0.0.1:8005/bookings/');
-            const data = await response.json();
-            const transformedBookings = data.map(booking => ({
-                ...booking,
-                booking_date: moment(booking.start_time).format("YYYY-MM-DD"),
-                starttime: moment(booking.start_time).format("HH:mm"),
-                endtime: booking.end_time ? moment(booking.end_time).format("HH:mm") : "",
-                duration: booking.end_time ? moment.duration(moment(booking.end_time).diff(moment(booking.start_time))).humanize() : 'In progress',
-                rent: 'N/A'  // Hardcoded for now
-            }));
-            setBookings(transformedBookings);
-        };
-        fetchBookings();
-    }, []);
+  const [bookings, setBookings] = useState([]);
+  const navigate = useNavigate();
 
-    return (
-        <div>
-            <AdminHeader />
-            <h1>All Bookings</h1>
-            <table>
-                <thead>
-                    <tr>
-                        <th>User ID</th>
-                        <th>Booking ID</th>
-                        <th>Bike ID</th>
-                        <th>Date</th>
-                        <th>Start Time</th>
-                        <th>End Time</th>
-                        <th>Duration</th>
-                        <th>Rent</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {bookings.map(booking => (
-                        <tr key={booking.booking_id}>
-                            <td>{booking.user_id}</td>
-                            <td>{booking.booking_id}</td>
-                            <td>{booking.bike_id}</td>
-                            <td>{booking.booking_date}</td>
-                            <td>{booking.starttime}</td>
-                            <td>{booking.endtime}</td>
-                            <td>{booking.duration}</td>
-                            <td>￡{booking.rent}</td>
-                            <td>{booking.payment_state}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    );
+  useEffect(() => {
+    async function fetchBookings() {
+      const response = await fetch("http://127.0.0.1:8005/bookings/");
+      const data = await response.json();
+      setBookings(
+        data.map((booking) => ({
+          ...booking,
+          booking_date: moment(booking.start_time).format("YYYY-MM-DD"),
+          starttime: moment(booking.start_time).format("HH:mm"),
+          endtime: booking.end_time
+            ? moment(booking.end_time).format("HH:mm")
+            : "",
+          duration: booking.end_time
+            ? moment
+                .duration(
+                  moment(booking.end_time).diff(moment(booking.start_time))
+                )
+                .humanize()
+            : "In progress",
+          rent: "N/A",
+        }))
+      );
+    }
+    fetchBookings();
+  }, []);
+
+  return (
+    <div>
+      <AdminHeader />
+      <div className="table-wrapper">
+        <table className="fl-table">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Booking ID</th>
+              <th>Bike ID</th>
+              <th>Date</th>
+              <th>Start Time</th>
+              <th>End Time</th>
+              <th>Duration</th>
+              <th>Rent</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bookings.map((booking) => (
+              <tr key={booking.booking_id}>
+                <td>{booking.user_id}</td>
+                <td>{booking.booking_id}</td>
+                <td>{booking.bike_id}</td>
+                <td>{booking.booking_date}</td>
+                <td>{booking.starttime}</td>
+                <td>{booking.endtime}</td>
+                <td>{booking.duration}</td>
+                <td>{booking.rent}</td>
+                <td>{booking.payment_state}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 }
 
 export default AdminBookings;
