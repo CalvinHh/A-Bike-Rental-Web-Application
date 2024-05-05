@@ -1,22 +1,22 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import '../css/RegistrationPage.css'; // Ensure your CSS path is correct
-import Header from '../components/Header';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "../css/RegistrationPage.css"; // Ensure your CSS path is correct
+import Header from "../components/Header";
 
 function RegistrationPage() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    username: '',
-    email: '',
-    password: '',
-    phone_number: ''
+    username: "",
+    email: "",
+    password: "",
+    phone_number: "",
   });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm(prevForm => ({
+    setForm((prevForm) => ({
       ...prevForm,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -28,26 +28,26 @@ function RegistrationPage() {
       email: form.email,
       password: form.password,
       phone_number: form.phone_number,
-      registration_date: new Date().toISOString() // Assuming registration date is set automatically
+      registration_date: new Date().toISOString(), // Assuming registration date is set automatically
     };
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/users/', {
-        method: 'POST',
+      const response = await fetch("http://127.0.0.1:8000/users/", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(userData)
+        body: JSON.stringify(userData),
       });
 
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        throw new Error("Network response was not ok");
       }
 
-      navigate('/customer/home-customer'); // Navigate to Home Page on successful registration
+      navigate("/customer/home-customer"); // Navigate to Home Page on successful registration
     } catch (error) {
-      console.error('Error registering user:', error);
-      alert('Error registering user. Please try again.');
+      console.error("Error registering user:", error);
+      alert("Error registering user. Please try again.");
     }
   };
 

@@ -47,7 +47,7 @@ function LoginPage() {
   return (
     <div className="login-container">
       <form onSubmit={handleSubmit}>
-        <div className="form-group">
+        <div className="input-full-width">
           <label htmlFor="username">Username</label>
           <input
             type="text"
@@ -56,10 +56,10 @@ function LoginPage() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
-            className="input-focus"
+            className="input-focus input-full-width"
           />
         </div>
-        <div className="form-group">
+        <div className="input-full-width">
           <label htmlFor="password">Password</label>
           <input
             type="password"
@@ -68,10 +68,12 @@ function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="input-focus"
+            className="input-focus input-full-width"
           />
         </div>
-        <button type="submit">Sign In</button>
+        <button type="submit" className="button-small">
+          Sign In
+        </button>
         <p>
           Not yet registered? <a href="/customer/register">Register</a>
         </p>

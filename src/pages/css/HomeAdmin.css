@@ -22,7 +22,7 @@
   }
   
   .btn:hover {
-    background-color: #df6d5000;
+    background-color: #df6d50;
   }
   
   .footer {
@@ -42,7 +42,7 @@
   }
   
   .hero-overlay {
-    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay for text contrast */
+    background-color: transparent;
     padding: 50px;
   }
   
@@ -66,4 +66,52 @@
   }
   
   /* Add styles for your footer, navigation bar, etc. */
+  .home-container {
+    text-align: center;
+  }
   
+  .cards-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .card {
+    margin: 20px;
+    background-color: #c0d3c6; /* Consistent background color for the cards */
+    color: white; /* Maintains high contrast for readability */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Visual depth */
+    overflow: hidden;
+    transition: transform 0.3s ease, font-weight 0.3s ease; /* Smooth transition for movement and text bolding */
+    width: 300px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+  
+  
+  .card-content {
+    padding: 20px;
+    text-align: center;
+  }
+  .card-content h2 {
+    transition: font-weight 0.3s ease; 
+    
+}
+  
+.card:hover {
+  transform: translateY(-8px); 
+}
+.card:hover .card-content h2 {
+  font-weight: bold; 
+}
+  
+  .btn {
+    
+    color: #333; /* Text color */
+  }
+  
+  /* Other styles remain the same */
