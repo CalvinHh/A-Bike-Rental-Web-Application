@@ -24,10 +24,8 @@ function Home() {
               </Link>
             </div>
             <div className="feature">
-              <Link to="#" className="btn card">
-                {" "}
-                {/* Replace # with your actual link */}
-                <span>Location Management</span>
+              <Link to="/admin/booking" className="btn card">
+                <span>Booking Management</span>
               </Link>
             </div>
           </div>

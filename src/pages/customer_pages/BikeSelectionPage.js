@@ -95,11 +95,7 @@ function BikeSelectionPage() {
                 {bike.condition}
               </p>
               <p>
-                <strong>Price: </strong>${bike.price_per_hour}
-              </p>
-              <p>
-                <strong>Last Maintenance: </strong>
-                {bike.maintenance_history}
+                <strong>Price: </strong>￡{bike.price_per_hour}  per hour
               </p>
             </div>
             <button

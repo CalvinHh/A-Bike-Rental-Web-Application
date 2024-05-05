@@ -1,42 +1,55 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate for programmatic navigation
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../css/MyBookings.css';
 import Header from '../components/Header';
 import StopRideModal from './StopRideModal';
+import moment from 'moment';
 
 function MyBookings() {
-    const [showStopModal, setShowStopModal] = useState(false); // Corrected variable name
-    const navigate = useNavigate(); 
+    const [bookings, setBookings] = useState([]);
+    const [showStopModal, setShowStopModal] = useState(false);
+    const [selectedBooking, setSelectedBooking] = useState(null);
+    const navigate = useNavigate();
+    
+    useEffect(() => {
+        fetchBookings();
+    }, []);
 
-    // Sample data for bookings
-    const bookings = [
-        { booking_id: 1, bike_id: "21", booking_date: "2024-04-01", starttime: "14:00", endtime: "15:00", duration: "1 hr", status: "Completed", rent: 15 },
-        { booking_id: 2, bike_id: "24", booking_date: "2024-04-02", starttime: "10:00", endtime: "11:00", duration: "1 hr", status: "Completed", rent: 15 },
-        { booking_id: 3, bike_id: "11", booking_date: "2024-04-03", starttime: "12:00", endtime: "15:00", duration: "3 hr", status: "Completed", rent: 40 },
-        { booking_id: 4, bike_id: "14", booking_date: "2024-05-04", starttime: "12:00", endtime: "", duration: "1 hr", status: "On-going", rent: 10 }
-    ];
+    const fetchBookings = async () => {
+        const response = await fetch('http://127.0.0.1:8005/bookings/');
+        const data = await response.json();
+        const userId = sessionStorage.getItem('userId');  // Retrieve user ID from sessionStorage
+        const userBookings = data.filter(booking => booking.user_id.toString() === userId).map(booking => ({
+            ...booking,
+            booking_date: moment(booking.start_time).format("YYYY-MM-DD"),
+            starttime: moment(booking.start_time).format("HH:mm"),
+            endtime: booking.end_time ? moment(booking.end_time).format("HH:mm") : "",
+            duration: booking.end_time ? moment.duration(moment(booking.end_time).diff(moment(booking.start_time))).humanize() : 'In progress',
+            rent: 'N/A'  // This remains hardcoded for now
+        }));
+        setBookings(userBookings);
+    };
 
     const handleReview = (booking) => {
-        const userId = sessionStorage.getItem('userId');
-        navigate(`/customer/reviews`, { state: { bike_id: booking.bike_id, userId: userId } });
+        navigate(`/customer/reviews`, { state: { bike_id: booking.bike_id, userId: sessionStorage.getItem('userId') } });
     };
 
     const handleConfirmStopRide = () => {
-        setShowStopModal(false);
-        // Implement stopping the ride here later
+        setShowStopModal(false); // Close the modal
+        fetchBookings(); // Refresh bookings data
     };
 
     const handleCancelStopRide = () => {
         setShowStopModal(false);
+        setSelectedBooking(null);  // Clear selected booking on modal close
     };
 
-    const handleStopRide = (e, bookingId) => {
+    const handleStopRide = (e, booking) => {
         e.preventDefault();
-        console.log("Stopping ride for booking:", bookingId);
-        // Additional logic here
+        console.log("Stopping ride for booking:", booking.booking_id);
+        setSelectedBooking(booking);
         setShowStopModal(true);
     };
-    
 
     return (
         <div>
@@ -65,9 +78,9 @@ function MyBookings() {
                             <td>{booking.starttime}</td>
                             <td>{booking.endtime}</td>
                             <td>{booking.duration}</td>
-                            <td>GBP {booking.rent}</td>
-                            <td>{booking.status}</td>
-                            <td>{booking.status === 'Completed' ? (
+                            <td>￡{booking.rent}</td>
+                            <td>{booking.payment_state}</td>
+                            <td>{booking.payment_state === 'Ride Completed' ? (
                                     <a href="#" onClick={(e) => {
                                         e.preventDefault();
                                         handleReview(booking);
@@ -75,19 +88,24 @@ function MyBookings() {
                                 ) : (
                                     <a href="#" onClick={(e) => {
                                         e.preventDefault();
-                                        handleStopRide(e, booking.booking_id);
+                                        handleStopRide(e, booking);
                                     }}>Stop Ride</a>
                                 )}</td>
                         </tr>
                     ))}
                 </tbody>
             </table>
-            <StopRideModal
-                isVisible={showStopModal}
-                message="Are you sure you want to Stop the Ride?"
-                onConfirm={handleConfirmStopRide}
-                onCancel={handleCancelStopRide}
-            />
+            {showStopModal && selectedBooking && (
+                <StopRideModal
+                    isVisible={showStopModal}
+                    message="Are you sure you want to Stop the Ride?"
+                    onConfirm={handleConfirmStopRide}
+                    onCancel={handleCancelStopRide}
+                    bookingId={selectedBooking ? selectedBooking.booking_id : null}
+                    userId={selectedBooking ? selectedBooking.user_id : null}
+                    bikeId={selectedBooking ? selectedBooking.bike_id : null}
+                />
+            )}
         </div>
     );
 }

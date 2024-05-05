@@ -27,7 +27,7 @@ function AdminLoginPage() {
       console.log("Login attempt with:", username, password);
 
       // Fetch the list of users from the API
-      const response = await fetch("http://127.0.0.1:8003/admins/");
+      const response = await fetch("http://127.0.0.1:8002/admins/");
       const users = await response.json();
 
       // Validate if the user is available in the list

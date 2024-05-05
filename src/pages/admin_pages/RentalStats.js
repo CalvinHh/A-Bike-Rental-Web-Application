@@ -13,7 +13,7 @@ function RentalStats() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8004/rentals');
+                const response = await axios.get('http://127.0.0.1:8003/rentals');
                 processData(response.data);
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -59,18 +59,25 @@ function RentalStats() {
                         label: 'Average Values',
                         data: data.averages,
                         backgroundColor: [
-                            'rgba(255, 99, 132, 0.5)',
-                            'rgba(54, 162, 235, 0.5)',
-                            'rgba(255, 206, 86, 0.5)',
-                            'rgba(75, 192, 192, 0.5)',
-                            'rgba(153, 102, 255, 0.5)'
+                            'red',
+                            'blue',
+                            'orange',
+                            'cyan',
+                            'purple'
+                        ],
+                        hoverBackgroundColor: [
+                            'rgba(255, 99, 132, 0.75)',
+                            'rgba(54, 162, 235, 0.75)',
+                            'rgba(255, 206, 86, 0.75)',
+                            'rgba(75, 192, 192, 0.75)',
+                            'rgba(54, 162, 235, 0.75)'
                         ],
                         borderColor: [
-                            'rgba(255, 99, 132, 1)',
-                            'rgba(54, 162, 235, 1)',
-                            'rgba(255, 206, 86, 1)',
-                            'rgba(75, 192, 192, 1)',
-                            'rgba(153, 102, 255, 1)'
+                            'black',
+                            'black',
+                            'black',
+                            'black',
+                            'black'
                         ],
                         borderWidth: 1
                     }]
@@ -90,10 +97,10 @@ function RentalStats() {
                         label: 'Rentals per Season',
                         data: data.seasonData.map(s => s.y),
                         backgroundColor: [
-                            'rgba(255, 99, 132, 0.5)',
-                            'rgba(54, 162, 235, 0.5)',
-                            'rgba(255, 206, 86, 0.5)',
-                            'rgba(75, 192, 192, 0.5)'
+                            'pink',
+                            'blue',
+                            'yellow',
+                            'cyan'
                         ],
                         hoverBackgroundColor: [
                             'rgba(255, 99, 132, 0.75)',
@@ -102,10 +109,10 @@ function RentalStats() {
                             'rgba(75, 192, 192, 0.75)'
                         ],
                         borderColor: [
-                            'rgba(255, 99, 132, 1)',
-                            'rgba(54, 162, 235, 1)',
-                            'rgba(255, 206, 86, 1)',
-                            'rgba(75, 192, 192, 1)'
+                            'black',
+                            'black',
+                            'black',
+                            'black'
                         ],
                         borderWidth: 1
                     }]

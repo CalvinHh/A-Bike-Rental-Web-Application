@@ -10,6 +10,7 @@ function ConfirmationModal({ bike, onClose }) {
     const [lockCode, setLockCode] = useState('');  // State to hold the lock code
     const user_id = sessionStorage.getItem('userId');
     const username = sessionStorage.getItem('username');
+    const [errorMessage, setErrorMessage] = useState('');
 
     useEffect(() => {
         if (username) {
@@ -43,7 +44,7 @@ function ConfirmationModal({ bike, onClose }) {
         };
     
         try {
-            const response = await fetch('http://127.0.0.1:8002/book_bike', {
+            const response = await fetch('http://127.0.0.1:8005/bookings', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -66,18 +67,19 @@ function ConfirmationModal({ bike, onClose }) {
                     setIsLoading(false);
                     setShowPasscode(true);
                 }, 2000);
+                setErrorMessage(''); // Clear any previous errors
             } else {
-                throw new Error('Failed to book'); // Throw an error if the message is not what we expect
+                throw new Error('Failed to book'); // Set error message if booking was not successful
             }
-        } catch (error) {
-            console.error('Failed to book bike:', error);
-            alert(error.message); // Show a more specific error message depending on the failure
-            setIsLoading(false);
-            setShowConfirm(true); // Optionally, show the confirm screen again to allow retry
-        }
+
+            } catch (error) {
+                console.error('Failed to book bike:', error);
+                setErrorMessage(error.message); // Set error message from exception
+                setIsLoading(false);
+                setShowConfirm(true); // Optionally, show the confirm screen again to allow retry
+            }
     };
     
-
     return (
         <>
             {showConfirm && (
@@ -85,17 +87,21 @@ function ConfirmationModal({ bike, onClose }) {
                     <div className="modal-content">
                         <h1>Booking Confirmation</h1>
                         <div className="confirmation-details">
-                        <p>User ID: <strong>{user_id}</strong></p>
                             <p>Username: <strong>{username}</strong></p>
                             <p>Pickup Point: <strong>{bike.location}</strong></p>
                             <p>Bike Model: <strong>{bike.model}</strong></p>
                             <p>Bike Status: <strong>{bike.status}</strong></p>
                             <p>Bike ID: <strong>{bike.id}</strong></p>
-                            <p>Price per Hour: <strong>{bike.price_per_hour} credits</strong></p>
+                            <p>Price per Hour: <strong>￡{bike.price_per_hour} per hour</strong></p>
                             <p>Duration: <strong>{"1 hour"}</strong></p>
-                            <p>Wallet Balance: <strong>{walletBalance} credits</strong></p>
-                            <p>Balance on hold: <strong>{bike.price_per_hour * 5} credits</strong></p>
+                            <p>Wallet Balance: <strong>￡{walletBalance}</strong></p>
+                            <p>Balance on hold: <strong>￡{bike.price_per_hour * 5}</strong></p>
                         </div>
+                        {errorMessage && (
+                            <div className="error-message">
+                                <p>Error: {errorMessage}</p>
+                            </div>
+                        )}
                         <button onClick={handleProceedToPayment}>Confirm and Proceed to Payment</button>
                         <button onClick={onClose}>Close</button>
                     </div>
@@ -111,6 +117,7 @@ function ConfirmationModal({ bike, onClose }) {
             {showPasscode && <PasscodeModal onClose={onClose} lockCode={lockCode} />}
         </>
     );
+    
 }
 
 export default ConfirmationModal;

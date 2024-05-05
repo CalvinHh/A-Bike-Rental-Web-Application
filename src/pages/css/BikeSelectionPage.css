@@ -65,11 +65,11 @@ select {
 }
 
 .electric-bike {
-  background-color: #1feb6dcc; /* Light blue for electric bikes */
+  background-color: #1feb96; /* Light blue for electric bikes */
 }
 
 .city-bike {
-  background-color: #a0a0e4ef; /* Light yellow for city bikes */
+  background-color: #a0a0e4; /* Light yellow for city bikes */
 }
 
 .bike-card img {

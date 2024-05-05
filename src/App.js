@@ -12,6 +12,7 @@ import UpdateBike from './pages/admin_pages/UpdateBike';
 import AdminCreateUser from "./pages/admin_pages/AdminCreateuser";
 import AdminEditUser from "./pages/admin_pages/AdminEdituser";
 import AdminUserList from "./pages/admin_pages/AdminUserList";
+import AdminBooking from './pages/admin_pages/AdminBooking';
 
 function App() {
   
@@ -31,9 +32,10 @@ function App() {
         <Route path="/admin/create-user" element={<AdminCreateUser />} />
         <Route path="/admin/user-list" element={<AdminUserList />} />
         <Route path="/admin/edit-user/:userId" element={<AdminEditUser />} />
+        <Route path="/admin/booking" element={<AdminBooking />} />
       </Routes>
     </Router>
   );
 }
 
-export default App;
+export default App; 
