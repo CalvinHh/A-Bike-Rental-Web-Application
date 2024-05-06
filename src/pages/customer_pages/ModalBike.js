@@ -12,11 +12,11 @@ function ModalBike({ bikes = [], closeModal }) {
                 <img src={`/images/${bike.model.toLowerCase().replace(' ', '_')}.jpeg`} alt={bike.model} className="bike-image" />
                 <div className="bike-details">
                   <h3>Model: {bike.model}</h3>
-                  <p>ID: {bike.id}</p>
-                  <p>Status: {bike.status}</p>
-                  <p>Location: {bike.location}</p>
-                  <p>Condition: {bike.condition}</p>
-                  <p>Price: ${bike.price}</p>
+                  <p>ID: {bike.bike_id}</p>
+                  <p>Status: {bike.bike_status}</p>
+                  <p>Location: {bike.current_location}</p>
+                  <p>Condition: {bike.bike_condition}</p>
+                  <p>Price: ${bike.price_per_hour}</p>
                   <p>Last Maintenance: {bike.lastMaintenance}</p>
                 </div>
               </div>

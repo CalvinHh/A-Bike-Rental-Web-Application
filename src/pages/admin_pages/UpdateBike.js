@@ -84,15 +84,15 @@ function UpdateBike() {
               {bikes
                 .filter(
                   (bike) =>
-                    bike.id.toString().includes(searchId) || searchId === ""
+                    bike.bike_id.toString().includes(searchId) || searchId === ""
                 )
                 .map((bike) => (
-                  <tr key={bike.id}>
-                    <td>{bike.id}</td>
+                  <tr key={bike.bike_id}>
+                    <td>{bike.bike_id}</td>
                     <td>{bike.model}</td>
-                    <td>{bike.status}</td>
-                    <td>{bike.location}</td>
-                    <td>{bike.condition}</td>
+                    <td>{bike.bike_status}</td>
+                    <td>{bike.current_location}</td>
+                    <td>{bike.bike_condition}</td>
                     <td>{bike.price_per_hour}</td>
                     <td>{bike.last_maintenance_date}</td>
                     <td>{bike.maintenance_history}</td>

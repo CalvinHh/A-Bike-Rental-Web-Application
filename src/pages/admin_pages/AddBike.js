@@ -27,9 +27,9 @@ function AddBike({ bike, closeModal }) {
     if (bike) {
       setForm({
         model: bike.model || 'Select model',
-        status: bike.status || 'Select status',
-        location: bike.location || 'Select location',
-        condition: bike.condition || 'Select condition',
+        status: bike.bike_status || 'Select status',
+        location: bike.current_location || 'Select location',
+        condition: bike.bike_condition || 'Select condition',
         price_per_hour: bike.price_per_hour,
         last_maintenance_date: bike.last_maintenance_date,
         maintenance_history: bike.maintenance_history
@@ -51,8 +51,8 @@ function AddBike({ bike, closeModal }) {
       alert('Please select all required fields.');
       return;
     }
-    const url = bike && bike.id ? `http://127.0.0.1:8001/bikes/${bike.id}` : 'http://127.0.0.1:8001/bikes/';
-    const method = bike && bike.id ? 'PUT' : 'POST';
+    const url = bike && bike.bike_id ? `http://127.0.0.1:8001/bikes/${bike.bike_id}` : 'http://127.0.0.1:8001/bikes/';
+    const method = bike && bike.bike_id ? 'PUT' : 'POST';
  
     try {
       const response = await axios({
@@ -77,11 +77,11 @@ function AddBike({ bike, closeModal }) {
   return (
     <div className="add-bike-container">
       <AdminHeader />
-      <h1>{bike && bike.id ? 'Update Bike' : 'Add New Bike'}</h1>
-      {bike && bike.id && (
+      <h1>{bike && bike.bike_id ? 'Update Bike' : 'Add New Bike'}</h1>
+      {bike && bike.bike_id && (
         <div className="form-group">
           <label htmlFor="bikeId">Bike ID:</label>
-          <input type="text" id="bikeId" value={bike.id} readOnly className="input-field" />
+          <input type="text" id="bikeId" value={bike.bike_id} readOnly className="input-field" />
         </div>
       )}
       <form onSubmit={handleSubmit}>
