@@ -1,70 +1,44 @@
-# Getting Started with Create React App
+# Cycle Connect
+
+Welcome to Cycle Connect, your sustainable urban mobility solution.
+
+## Welcome
+
+Welcome to SurreyBikes.com, a platform dedicated to revolutionizing urban transportation through innovative bike-sharing solutions. Our mission is to provide convenient, accessible, and sustainable mobility options for city dwellers, inspired by the success of renowned bike-sharing services like Citi Bike and Santander Cycles. With SurreyBikes.com, users can enjoy hassle-free access to bikes at fixed locations and pickup points across the city, empowering them to navigate urban environments efficiently while contributing to a cleaner, greener future. Join us as we embark on a journey to transform the way we move around our cities, one ride at a time. Welcome aboard!
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+# Installation
 
-In the project directory, you can run:
+To run and test the application locally:
 
-### `npm start`
+1. Install the following dependencies:<br>
+    <b>NPM Packages</b> <br>
+        a. react: Basic React library.<br>
+        b. axios: Used for making HTTP requests.<br>
+        c. react-router-dom: Used for routing in your React app.<br>
+        d. moment: A library for parsing, validating, manipulating, and displaying dates and times in JavaScript.<br>
+        e. react-chartjs-2: React wrapper for Chart.js to create charts.<br>
+        f. chart.js: Underlying charting library used by react-chartjs-2.<br>
+        g. react-icons: Provides icons as React components.<br>
+    <b>Installation Commands</b><br>
+        a. npm install react <br>
+        b. npm install axios <br>
+        c. npm install react-router-dom <br>
+        d. npm install moment <br>
+        e. npm install react-chartjs-2 <br>
+        f. npm install chart.js <br>
+        g. npm install react-icons <br>
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+2. Run the application locally:
+        npm start 
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+3. Run the build using serve:
+        npm install serve
+        serve -s build
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Roadmap
+The application provides a rental service for bicycles and promises a sustainable development along with easy and fast commute. 
+ 
+## Project status
+Our project has an end to end flow up and running. We also need look forward for some future implementations like an IOT based system for bicycles and enabling GPS to get the live locations.
