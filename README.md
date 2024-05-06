@@ -6,6 +6,7 @@ Welcome to Cycle Connect, your sustainable urban mobility solution.
 
 Welcome to SurreyBikes.com, a platform dedicated to revolutionizing urban transportation through innovative bike-sharing solutions. Our mission is to provide convenient, accessible, and sustainable mobility options for city dwellers, inspired by the success of renowned bike-sharing services like Citi Bike and Santander Cycles. With SurreyBikes.com, users can enjoy hassle-free access to bikes at fixed locations and pickup points across the city, empowering them to navigate urban environments efficiently while contributing to a cleaner, greener future. Join us as we embark on a journey to transform the way we move around our cities, one ride at a time. Welcome aboard!
 
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 # Installation
 
