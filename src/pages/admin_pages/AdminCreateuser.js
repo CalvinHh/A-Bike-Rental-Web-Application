@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import "../css/AdminCreateuser.css";
-import AdminHeader from '../components/AdminHeader';
+import AdminHeader from "../components/AdminHeader";
 
 function CreateUser() {
-  // Helper function to format the current date as YYYY-MM-DD
   const formatDate = (date) => {
     const d = new Date(date),
       month = "" + (d.getMonth() + 1),
@@ -22,7 +21,7 @@ function CreateUser() {
     creditCardNumber: "",
     expirationDate: "",
     cvv: "",
-    registration_date: formatDate(new Date()), // Set current date here
+    registration_date: formatDate(new Date()),
   });
 
   const handleChange = (event) => {
@@ -30,9 +29,6 @@ function CreateUser() {
     setFormData({ ...formData, [name]: value });
   };
 
-  // Rest of your component code...
-
-  // Include an alert for a successful creation or an error message.
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (formData.password !== formData.confirmPassword) {
@@ -59,10 +55,10 @@ function CreateUser() {
         throw new Error(`Error ${response.status}: ${errorMessages}`);
       }
 
-      alert("User created successfully!"); // Success message
+      alert("User created successfully!");
     } catch (error) {
       console.error("There was a problem with the fetch operation:", error);
-      alert("Failed to create user: " + error.message); // Error message
+      alert("Failed to create user: " + error.message);
     }
   };
 
@@ -71,21 +67,6 @@ function CreateUser() {
       <AdminHeader />
       <h1>Create New User</h1>
       <form onSubmit={handleSubmit}>
-        {/* Full Name Field 
-        <label htmlFor="fullName">Full Name:</label>
-        <input
-          id="fullName"
-          type="text"
-          name="fullName"
-          value={formData.fullName}
-          onChange={handleChange}
-          placeholder="Full Name"
-          required
-        />
-        <br />
-      */}
-
-        {/* Username Field */}
         <label htmlFor="username">Username:</label>
         <input
           id="username"
@@ -98,7 +79,6 @@ function CreateUser() {
         />
         <br />
 
-        {/* Email Field */}
         <label htmlFor="email">Email:</label>
         <input
           id="email"
@@ -122,7 +102,6 @@ function CreateUser() {
           required
         />
 
-        {/* Password Field */}
         <label htmlFor="password">Password:</label>
         <input
           id="password"
@@ -131,11 +110,10 @@ function CreateUser() {
           value={formData.password}
           onChange={handleChange}
           placeholder="Password"
-          required // Ensure password field is also required
+          required
         />
         <br />
 
-        {/* Confirm Password Field */}
         <label htmlFor="confirmPassword">Confirm Password:</label>
         <input
           id="confirmPassword"
@@ -148,7 +126,6 @@ function CreateUser() {
         />
         <br />
 
-        {/* Credit Card Number Field */}
         <label htmlFor="creditCardNumber">Credit Card Number:</label>
         <input
           id="creditCardNumber"
@@ -163,7 +140,6 @@ function CreateUser() {
         />
         <br />
 
-        {/* Expiration Date Field */}
         <label htmlFor="expirationDate">Expiration Date:</label>
         <input
           id="expirationDate"
@@ -178,7 +154,6 @@ function CreateUser() {
         />
         <br />
 
-        {/* CVV Field */}
         <label htmlFor="cvv">CVV:</label>
         <input
           id="cvv"
@@ -199,7 +174,7 @@ function CreateUser() {
           name="registration_date"
           value={formData.registration_date}
           onChange={handleChange}
-          readOnly // This makes the field non-editable
+          readOnly
           required
         />
 

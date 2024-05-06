@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import "../css/AdminUserList.css";
-import EditUser from "./AdminEdituser"; // Import EditUser component
+import EditUser from "./AdminEdituser";
 import Modal from "./Modal";
 import AdminHeader from "../components/AdminHeader";
 
@@ -52,7 +52,6 @@ function AdminUserList() {
       });
   };
 
-  // Filtered users based on search term
   const filteredUsers = searchTerm
     ? users.filter((user) =>
         Object.values(user).some(
@@ -101,7 +100,6 @@ function AdminUserList() {
     })
       .then((response) => {
         if (response.ok) {
-          // If the update is successful, update the local state
           setUsers((prevUsers) =>
             prevUsers.map((user) =>
               user.user_id === updatedUser.user_id ? updatedUser : user
@@ -117,10 +115,7 @@ function AdminUserList() {
       });
   };
 
-  const handleUserUpdate = (updatedUser) => {
-    // Placeholder for handleUserUpdate function
-    // Implement your logic to update user data here
-  };
+  const handleUserUpdate = (updatedUser) => {};
 
   return (
     <div className="sticky-header">
@@ -132,14 +127,11 @@ function AdminUserList() {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        {/* <Link to="/admin/create-user" className="btn"><button>Create User</button></Link> */}
       </div>
 
-      {/* Render the user table only when no modals are open */}
       {!isCreateUserModalOpen && editUserId === null && (
         <div className="table-container">
           {" "}
-          {/* Add this container */}
           <div className="user-table">
             <table className="user-table">
               <thead>
@@ -166,9 +158,6 @@ function AdminUserList() {
                       <button onClick={() => handleEdit(user.user_id)}>
                         Edit
                       </button>
-                      {/* <button onClick={() => handleDelete(user.user_id)}>
-                        Delete
-                      </button> */}
                     </td>
                   </tr>
                 ))}

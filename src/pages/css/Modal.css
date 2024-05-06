@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.9); /* Semi-transparent background overlay */
+  background-color: rgba(0, 0, 0, 0.9); 
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,12 +17,12 @@
   position: relative;
   width: auto;
   max-width: auto; 
-  height: auto; /* Set a maximum height for the modal content */
-  overflow: auto; /* Enable scrolling for overflow content */
+  height: auto; 
+  overflow: auto; 
   box-sizing: border-box;
-  display: flex; /* Add flex display */
-  align-items: center; /* Center vertically */
-  justify-content: center; /* Center horizontally */
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
 }
 
 .modal-close-button {

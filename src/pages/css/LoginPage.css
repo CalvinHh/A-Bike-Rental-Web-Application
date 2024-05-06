@@ -78,21 +78,21 @@
   }
 
   .input-full-width {
-    width: 100%; /* Subtract the same amount of padding */
-    padding: 10px; /* Keep padding consistent with the button */
+    width: 100%; 
+    padding: 10px;
     margin-bottom: 10px;
     border: none;
-    box-sizing: border-box; /* Include padding and border in the element's width */
+    box-sizing: border-box;
   }
   
   .button-small {
-    width: 305px; /* Let the width be content-based or you can set a specific width */
-    padding: 5px 20px; /* Smaller padding than input fields; adjust as needed */
+    width: 305px; 
+    padding: 5px 20px; 
     background-color: #0056b3;
     color: white;
     border: none;
     cursor: pointer;
     box-sizing: border-box;
-    display: inline-block; /* Aligns to text if width is less than container */
-    margin: 0 auto; /* This will center the button if it has a width set */
+    display: inline-block; 
+    margin: 0 auto; 
   }

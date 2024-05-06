@@ -6,7 +6,7 @@
     border-radius: 8px;
 }
 
-/* Style the header for the edit user form */
+
 .edit-user-header {
     margin-bottom: 1rem;
     text-align: center;
@@ -14,25 +14,25 @@
     color: #090909;
 }
 
-/* Form field label styling */
+
 .edit-user-label {
     display: block;
     color: #666;
     font-weight: bold;
 }
 
-/* Style for checkboxes, possibly smaller */
+
 .edit-user-checkbox {
     margin-top: 0.5rem;
 }
 
-/* Button styles */
+
 .edit-user-button {
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 4px;
-    width: 100px; /* Define a specific width */
-    height: 40px; /* Define a specific height */
+    width: 100px; 
+    height: 40px;
     cursor: pointer;
     font-weight: bold;
     text-transform: uppercase;
@@ -41,19 +41,19 @@
     align-items: center;
 }
 
-/* Specific styles for save button */
+
 .edit-user-save-button {
     background-color: #5cb85c;
     color: white;
 }
 
-/* Specific styles for cancel button */
+
 .edit-user-cancel-button {
     background-color: #d9534f;
     color: white;
 }
 
-/* Common styles for input fields */
+
 .edit-user-input {
     width: 100%;
     padding: 0.5rem;
@@ -63,7 +63,7 @@
     box-sizing: border-box;
 }
 
-/* Styles for form sections */
+
 .edit-user-form-group {
     display: flex;
     flex-direction: column;
@@ -71,35 +71,35 @@
 
 .edit-user-checkbox-container {
     display: flex;
-    flex-direction: column; /* Stack items */
-    align-items: center; /* Center items horizontally */
-    text-align: center; /* Center the label text */
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
 }
 
 .edit-user-checkbox-label {
-    margin-left: .5rem; /* Space out label from checkbox */
+    margin-left: .5rem; 
 }
 
-/* Button container to space out buttons */
+
 .edit-user-button-container {
     display: flex;
-    justify-content: center; /* Center buttons horizontally */
-    gap: 0.5rem; /* Space between buttons */
+    justify-content: center; 
+    gap: 0.5rem; 
     margin-top: 1rem;
 }
 
-/* Ensure inputs and checkbox take available width from flex container */
+
 .edit-user-input,
 .edit-user-checkbox {
     flex-grow: 1;
 }
 
-/* New class for the text below the checkbox */
+
 .edit-user-checkbox-status {
-    margin-top: 0.5rem; /* Space between checkbox and text */
+    margin-top: 0.5rem; 
 }
 
-/* Adjustments for labels (choose the appropriate margin-bottom) */
+
 .edit-user-label {
-    margin-bottom: 0.25rem; /* Consistent margin for labels */
+    margin-bottom: 0.25rem; 
 }

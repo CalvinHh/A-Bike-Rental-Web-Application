@@ -19,18 +19,14 @@ function EditUser({ user, onSave, onCancel }) {
     onSave(editedUser);
   };
 
-  // ... editedUser, handleInputChange, handleCheckboxChange, handleSubmit remain unchanged ...
-
   return (
     <div className="edit-user-container">
       <h2 className="edit-user-header">Edit User</h2>
       <form onSubmit={handleSubmit}>
-        {/* User ID */}
         <div className="edit-user-form-group">
           <span className="edit-user-label">User ID: {editedUser.user_id}</span>
         </div>
 
-        {/* Username */}
         <div className="edit-user-form-group">
           <input
             type="text"
@@ -41,7 +37,6 @@ function EditUser({ user, onSave, onCancel }) {
           />
         </div>
 
-        {/* Email */}
         <div className="edit-user-form-group">
           <input
             type="email"
@@ -52,7 +47,6 @@ function EditUser({ user, onSave, onCancel }) {
           />
         </div>
 
-        {/* Phone Number */}
         <div className="edit-user-form-group">
           <input
             type="text"
@@ -63,8 +57,6 @@ function EditUser({ user, onSave, onCancel }) {
           />
         </div>
 
-        {/* Active Checkbox */}
-        {/* Active Checkbox */}
         <div className="edit-user-form-group">
           <label className="edit-user-label">Status:</label>
           <div className="edit-user-checkbox-container">
@@ -81,7 +73,6 @@ function EditUser({ user, onSave, onCancel }) {
           </div>
         </div>
 
-        {/* Buttons */}
         <div className="edit-user-button-container">
           <button
             type="submit"

@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import '../css/LoginPage.css';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "../css/LoginPage.css";
 
 function LoginPage() {
   const navigate = useNavigate();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
   const validateForm = () => {
     let errors = [];
@@ -24,19 +24,21 @@ function LoginPage() {
     if (formErrors.length > 0) {
       alert(formErrors.join("\n"));
     } else {
-      console.log('Login attempt with:', username, password);
+      console.log("Login attempt with:", username, password);
 
-      const response = await fetch(`http://127.0.0.1:8000/users/${encodeURIComponent(username)}`);
+      const response = await fetch(
+        `http://127.0.0.1:8000/users/${encodeURIComponent(username)}`
+      );
       const user = await response.json();
 
       if (user.username === username) {
-        console.log('User validated:', user);
-        sessionStorage.setItem('userId', user.user_id);
-        sessionStorage.setItem('username', username);  // Store username in sessionStorage
-        navigate('/customer/home-customer');  // Navigate to Home Page
+        console.log("User validated:", user);
+        sessionStorage.setItem("userId", user.user_id);
+        sessionStorage.setItem("username", username); // Store username in sessionStorage
+        navigate("/customer/home-customer"); // Navigate to Home Page
       } else {
-        console.error('Invalid username or password');
-        alert('Invalid username or password');
+        console.error("Invalid username or password");
+        alert("Invalid username or password");
       }
     }
   };
