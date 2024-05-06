@@ -55,7 +55,8 @@ function MyBookings() {
         <div>
             <Header />
             <h1>My Bookings</h1>
-            <table>
+            <div className="table-wrapper">
+              <table className="fl-table">
                 <thead>
                     <tr>
                         <th>Booking ID</th>
@@ -64,21 +65,19 @@ function MyBookings() {
                         <th>Start Time</th>
                         <th>End Time</th>
                         <th>Duration</th>
-                        <th>Rent</th>
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {bookings.map(booking => (
-                        <tr key={booking.booking_id}>
+                        <tr key={booking.booking_id} className={booking.duration === 'In progress' ? 'highlighted-row' : ''}>
                             <td>{booking.booking_id}</td>
                             <td>{booking.bike_id}</td>
                             <td>{booking.booking_date}</td>
                             <td>{booking.starttime}</td>
                             <td>{booking.endtime}</td>
                             <td>{booking.duration}</td>
-                            <td>￡{booking.rent}</td>
                             <td>{booking.payment_state}</td>
                             <td>{booking.payment_state === 'Ride Completed' ? (
                                     <a href="#" onClick={(e) => {
@@ -107,6 +106,7 @@ function MyBookings() {
                 />
             )}
         </div>
+    </div>
     );
 }
 

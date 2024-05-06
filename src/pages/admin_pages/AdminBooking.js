@@ -28,9 +28,9 @@ function AdminBookings() {
     return (
         <div>
             <AdminHeader />
-            <h1>All Bookings</h1>
-            <table>
-                <thead>
+            <div className="table-wrapper">
+                <table className="fl-table">
+                  <thead>
                     <tr>
                         <th>User ID</th>
                         <th>Booking ID</th>
@@ -39,13 +39,12 @@ function AdminBookings() {
                         <th>Start Time</th>
                         <th>End Time</th>
                         <th>Duration</th>
-                        <th>Rent</th>
                         <th>Status</th>
                     </tr>
-                </thead>
+                  </thead>
                 <tbody>
                     {bookings.map(booking => (
-                        <tr key={booking.booking_id}>
+                        <tr key={booking.booking_id} className={booking.payment_state === 'Booked' ? 'highlighted-row' : ''}>
                             <td>{booking.user_id}</td>
                             <td>{booking.booking_id}</td>
                             <td>{booking.bike_id}</td>
@@ -53,13 +52,13 @@ function AdminBookings() {
                             <td>{booking.starttime}</td>
                             <td>{booking.endtime}</td>
                             <td>{booking.duration}</td>
-                            <td>￡{booking.rent}</td>
                             <td>{booking.payment_state}</td>
                         </tr>
                     ))}
                 </tbody>
-            </table>
-        </div>
+        </table>
+      </div>
+    </div>
     );
 }
 

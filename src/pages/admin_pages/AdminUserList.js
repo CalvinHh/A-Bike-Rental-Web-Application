@@ -123,7 +123,7 @@ function AdminUserList() {
   };
 
   return (
-    <div>
+    <div className="sticky-header">
       <AdminHeader />
       <div className="search-create-container">
         <input
@@ -166,9 +166,9 @@ function AdminUserList() {
                       <button onClick={() => handleEdit(user.user_id)}>
                         Edit
                       </button>
-                      <button onClick={() => handleDelete(user.user_id)}>
+                      {/* <button onClick={() => handleDelete(user.user_id)}>
                         Delete
-                      </button>
+                      </button> */}
                     </td>
                   </tr>
                 ))}

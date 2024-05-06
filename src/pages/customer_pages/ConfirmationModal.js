@@ -55,7 +55,7 @@ function ConfirmationModal({ bike, onClose }) {
             const responseData = await response.json();
             
             if (!response.ok) {
-                throw new Error('Network response was not ok');
+                throw new Error(responseData.detail);
             }
     
             // Check if the booking was successful

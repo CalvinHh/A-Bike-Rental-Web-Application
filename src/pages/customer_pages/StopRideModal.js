@@ -1,11 +1,8 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';  // Import useNavigate for navigation
 import '../css/StopRideModal.css';
 
 function StopRideModal({ isVisible, message, onConfirm, onCancel, bookingId, userId, bikeId }) {
-    const navigate = useNavigate();
-
-    if (!isVisible) return null;
+    if (!isVisible) return null;  // Ensures this component is hidden if not active
 
     const handleConfirm = async () => {
         const payload = {
@@ -13,7 +10,7 @@ function StopRideModal({ isVisible, message, onConfirm, onCancel, bookingId, use
             user_id: userId,
             bike_id: bikeId
         };
-    
+
         try {
             const response = await fetch('http://127.0.0.1:8005/bookings/', {
                 method: 'PUT',
@@ -22,29 +19,25 @@ function StopRideModal({ isVisible, message, onConfirm, onCancel, bookingId, use
                 },
                 body: JSON.stringify(payload)
             });
-    
+
             const data = await response.json();
-    
+
             if (response.ok) {
-                if (data.message === "Booking updated successfully") {
-                    // Call the onConfirm prop to notify the parent component
-                    onConfirm();
-                } else {
-                    // Handle unexpected message but request was OK
-                    console.error('Unexpected message:', data.message);
-                    alert('Operation completed, but check the details: ' + data.message);
-                }
+                // If the request was successful, alert the success message including any financial transactions
+                alert(`Operation completed! ${data.message}. Amount deducted from wallet: £${data.final_price}`);
+                onConfirm();  // Handle any additional actions after confirmation
             } else {
-                // Handle response errors
-                console.error('Failed to stop the ride:', data.detail || 'No detail provided');
-                alert('Failed to stop the ride. Please try again or contact Admin. Error: ' + data.message);
+                // If the request was unsuccessful, alert the user of the failure
+                alert(`Failed to stop the ride. Please try again or contact Admin. Error: ${data.detail || data.message}`);
             }
         } catch (error) {
-            console.error('Error stopping the ride:', error);
-            alert('An error occurred. Please try again. Error: ' + error.message);
+            // Handle errors that occur during the fetch operation
+            alert(`An error occurred. Please try again. Error: ${error.message}`);
+        } finally {
+            onCancel();  // Ensure the modal is closed after handling the request
         }
-    };    
-    
+    };
+
     return (
         <div className="stop-modal-backdrop">
             <div className="stop-modal-content">
