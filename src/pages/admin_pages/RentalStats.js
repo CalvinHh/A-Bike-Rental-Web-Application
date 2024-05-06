@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Bar, Scatter } from 'react-chartjs-2';
 import { Chart as ChartJS } from 'chart.js/auto';
-import '../css/RentalStats.css';  // Import the CSS module
+import '../css/RentalStats.css'; 
 
 function RentalStats() {
     const [data, setData] = useState({

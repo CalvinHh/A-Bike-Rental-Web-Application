@@ -16,7 +16,7 @@ function MyBookings() {
     }, []);
 
     const fetchBookings = async () => {
-        const response = await fetch('http://127.0.0.1:8005/bookings/');
+        const response = await fetch('http://127.0.0.1:8006/bookings/');
         const data = await response.json();
         const userId = sessionStorage.getItem('userId');  // Retrieve user ID from sessionStorage
         const userBookings = data.filter(booking => booking.user_id.toString() === userId).map(booking => ({
@@ -25,7 +25,6 @@ function MyBookings() {
             starttime: moment(booking.start_time).format("HH:mm"),
             endtime: booking.end_time ? moment(booking.end_time).format("HH:mm") : "",
             duration: booking.end_time ? moment.duration(moment(booking.end_time).diff(moment(booking.start_time))).humanize() : 'In progress',
-            rent: 'N/A'  // This remains hardcoded for now
         }));
         setBookings(userBookings);
     };

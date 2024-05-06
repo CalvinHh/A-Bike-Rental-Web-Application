@@ -21,7 +21,7 @@ function ConfirmationModal({ bike, onClose }) {
     const fetchWalletBalance = async (username) => {
         setIsLoading(true);
         try {
-            const response = await fetch(`http://127.0.0.1:8000/users/${encodeURIComponent(username)}`);
+            const response = await fetch(`http://127.0.0.1:8005/users/${encodeURIComponent(username)}`);
             const userData = await response.json();
             setWalletBalance(userData.wallet_balance);
         } catch (error) {
@@ -37,14 +37,14 @@ function ConfirmationModal({ bike, onClose }) {
     
         // Prepare the POST request payload
         const payload = {
-            user_id: parseInt(user_id), // Assuming user_id from sessionStorage is in string format and needs to be converted to integer
-            bike_id: bike.id, // Assuming bike.id is already in the appropriate format
-            duration_hours: 1, // As specified in your example
-            location: bike.location // Using the bike location from props
+            user_id: parseInt(user_id), 
+            bike_id: bike.id, 
+            duration_hours: 1,
+            location: bike.location
         };
     
         try {
-            const response = await fetch('http://127.0.0.1:8005/bookings', {
+            const response = await fetch('http://127.0.0.1:8006/bookings', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -76,7 +76,7 @@ function ConfirmationModal({ bike, onClose }) {
                 console.error('Failed to book bike:', error);
                 setErrorMessage(error.message); // Set error message from exception
                 setIsLoading(false);
-                setShowConfirm(true); // Optionally, show the confirm screen again to allow retry
+                setShowConfirm(true); 
             }
     };
     

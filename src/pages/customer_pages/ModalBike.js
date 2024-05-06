@@ -1,5 +1,5 @@
 import React from 'react';
-import '../css/BikeCard.css';  // Ensure you have this CSS file for styling
+import '../css/BikeCard.css'; 
 
 function ModalBike({ bikes = [], closeModal }) {
     return (

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import "../css/ReviewPage.css";
 import Header from '../components/Header';
 
-const baseURL = "http://127.0.0.1:8000/reviews/";
+const baseURL = "http://127.0.0.1:8004/reviews/";
 
 function ReviewPage() {
   const { state } = useLocation();

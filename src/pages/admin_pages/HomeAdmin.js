@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "../css/HomeAdmin.css";
 import AdminHeader from "../components/AdminHeader";
-import RentalStats from "./RentalStats"; // Import the RentalStats component
+import RentalStats from "./RentalStats"; 
 
 function Home() {
   return (

@@ -14,7 +14,7 @@ function PasscodeModal({ onClose, lockCode }) {
             <div className="modal-content">
                 <h1>Payment Confirmed</h1>
                 <p>Congratulations! Your ride is confirmed. Enter the passcode and start your ride.</p>
-                <p>Passcode: <strong>{lockCode}</strong></p>  {/* Use the lockCode prop here */}
+                <p>Passcode: <strong>{lockCode}</strong></p>
                 <button onClick={handleOk}>OK</button>
             </div>
         </div>

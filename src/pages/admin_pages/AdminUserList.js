@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from 'react-router-dom';
 import "../css/AdminUserList.css";
-import EditUser from "./AdminEdituser"; // Import EditUser component
+import EditUser from "./AdminEdituser"; 
 import Modal from "./Modal";
 import AdminHeader from "../components/AdminHeader";
 
@@ -15,7 +15,7 @@ function AdminUserList() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   useEffect(() => {
     setLoading(true);
-    fetch("http://127.0.0.1:8000/users")
+    fetch("http://127.0.0.1:8005/users")
       .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -34,7 +34,7 @@ function AdminUserList() {
 
   const fetchUserList = () => {
     setLoading(true);
-    fetch("http://127.0.0.1:8000/users")
+    fetch("http://127.0.0.1:8005/users")
       .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
@@ -64,7 +64,7 @@ function AdminUserList() {
     : users;
 
   const handleDelete = (userId) => {
-    fetch(`http://127.0.0.1:8000/users/${userId}`, {
+    fetch(`http://127.0.0.1:8005/users/${userId}`, {
       method: "DELETE",
     })
       .then((response) => {
@@ -92,7 +92,7 @@ function AdminUserList() {
   };
 
   const handleSaveEdit = (updatedUser) => {
-    fetch(`http://127.0.0.1:8000/users/${updatedUser.user_id}`, {
+    fetch(`http://127.0.0.1:8005/users/${updatedUser.user_id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -118,8 +118,6 @@ function AdminUserList() {
   };
 
   const handleUserUpdate = (updatedUser) => {
-    // Placeholder for handleUserUpdate function
-    // Implement your logic to update user data here
   };
 
   return (
@@ -135,11 +133,9 @@ function AdminUserList() {
         {/* <Link to="/admin/create-user" className="btn"><button>Create User</button></Link> */}
       </div>
 
-      {/* Render the user table only when no modals are open */}
       {!isCreateUserModalOpen && editUserId === null && (
         <div className="table-container">
           {" "}
-          {/* Add this container */}
           <div className="user-table">
             <table className="user-table">
               <thead>

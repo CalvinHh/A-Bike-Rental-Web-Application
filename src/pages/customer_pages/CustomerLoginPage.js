@@ -26,7 +26,7 @@ function LoginPage() {
     } else {
       console.log('Login attempt with:', username, password);
 
-      const response = await fetch(`http://127.0.0.1:8000/users/${encodeURIComponent(username)}`);
+      const response = await fetch(`http://127.0.0.1:8005/users/${encodeURIComponent(username)}`);
       const user = await response.json();
 
       if (user.username === username) {

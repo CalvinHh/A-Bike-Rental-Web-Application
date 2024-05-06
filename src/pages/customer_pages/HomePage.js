@@ -17,12 +17,12 @@ function HomePage() {
           <div className="cards-container">
             <Link to="/customer/bike-select" className="card btn btn-primary">
               <div className="card-content">
-                <h2>Book Now</h2> {/* Shortened from 'Book Now' */}
+                <h2>Book Now</h2>
               </div>
             </Link>
             <Link to="/customer/bookings" className="card btn btn-secondary">
               <div className="card-content">
-                <h2>Bookings</h2> {/* Kept as 'Bookings' for clarity */}
+                <h2>Bookings</h2>
               </div>
             </Link>
           </div>

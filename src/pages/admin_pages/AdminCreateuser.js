@@ -3,7 +3,6 @@ import "../css/AdminCreateuser.css";
 import AdminHeader from '../components/AdminHeader';
 
 function CreateUser() {
-  // Helper function to format the current date as YYYY-MM-DD
   const formatDate = (date) => {
     const d = new Date(date),
       month = "" + (d.getMonth() + 1),
@@ -22,7 +21,7 @@ function CreateUser() {
     creditCardNumber: "",
     expirationDate: "",
     cvv: "",
-    registration_date: formatDate(new Date()), // Set current date here
+    registration_date: formatDate(new Date()),
   });
 
   const handleChange = (event) => {
@@ -30,9 +29,6 @@ function CreateUser() {
     setFormData({ ...formData, [name]: value });
   };
 
-  // Rest of your component code...
-
-  // Include an alert for a successful creation or an error message.
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (formData.password !== formData.confirmPassword) {
@@ -41,7 +37,7 @@ function CreateUser() {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/users", {
+      const response = await fetch("http://127.0.0.1:8005/users", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -71,20 +67,6 @@ function CreateUser() {
       <AdminHeader />
       <h1>Create New User</h1>
       <form onSubmit={handleSubmit}>
-        {/* Full Name Field 
-        <label htmlFor="fullName">Full Name:</label>
-        <input
-          id="fullName"
-          type="text"
-          name="fullName"
-          value={formData.fullName}
-          onChange={handleChange}
-          placeholder="Full Name"
-          required
-        />
-        <br />
-      */}
-
         {/* Username Field */}
         <label htmlFor="username">Username:</label>
         <input
@@ -131,7 +113,7 @@ function CreateUser() {
           value={formData.password}
           onChange={handleChange}
           placeholder="Password"
-          required // Ensure password field is also required
+          required
         />
         <br />
 

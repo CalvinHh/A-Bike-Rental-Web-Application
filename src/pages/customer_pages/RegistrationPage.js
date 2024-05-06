@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../css/RegistrationPage.css"; // Ensure your CSS path is correct
+import "../css/RegistrationPage.css"; 
 import Header from "../components/Header";
 
 function RegistrationPage() {
@@ -31,7 +31,7 @@ function RegistrationPage() {
     };
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/users/", {
+      const response = await fetch("http://127.0.0.1:8005/users/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

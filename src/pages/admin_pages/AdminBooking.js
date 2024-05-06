@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/MyBookings.css';
 import AdminHeader from '../components/AdminHeader';
-import moment from 'moment';  // Ensure moment is installed via npm install moment
+import moment from 'moment';  
 
 function AdminBookings() {
     const [bookings, setBookings] = useState([]);
@@ -10,7 +10,7 @@ function AdminBookings() {
     
     useEffect(() => {
         const fetchBookings = async () => {
-            const response = await fetch('http://127.0.0.1:8005/bookings/');
+            const response = await fetch('http://127.0.0.1:8006/bookings/');
             const data = await response.json();
             const transformedBookings = data.map(booking => ({
                 ...booking,
@@ -18,7 +18,6 @@ function AdminBookings() {
                 starttime: moment(booking.start_time).format("HH:mm"),
                 endtime: booking.end_time ? moment(booking.end_time).format("HH:mm") : "",
                 duration: booking.end_time ? moment.duration(moment(booking.end_time).diff(moment(booking.start_time))).humanize() : 'In progress',
-                rent: 'N/A'  // Hardcoded for now
             }));
             setBookings(transformedBookings);
         };

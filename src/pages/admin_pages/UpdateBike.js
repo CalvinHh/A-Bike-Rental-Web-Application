@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Modal from "react-modal";
-import AddBike from "./AddBike"; // Ensure this path is correct
-import "../css/UpdateBike.css"; // Ensure this CSS path is correct
+import AddBike from "./AddBike"; 
+import "../css/UpdateBike.css"; 
 import AdminHeader from "../components/AdminHeader";
 
 function UpdateBike() {
@@ -17,7 +17,7 @@ function UpdateBike() {
 
   const fetchBikes = async () => {
     try {
-      const response = await axios.get("http://127.0.0.1:8001/bikes/");
+      const response = await axios.get("http://127.0.0.1:8002/bikes/");
       setBikes(response.data);
     } catch (error) {
       console.error("Error fetching bikes:", error);
@@ -33,13 +33,13 @@ function UpdateBike() {
   const closeModal = () => {
     setModalIsOpen(false);
     setSelectedBike(null);
-    fetchBikes(); // Re-fetch bikes to refresh the list
+    fetchBikes(); 
   };
 
   const handleDeleteBike = async (bikeId) => {
     if (window.confirm("Are you sure you want to delete this bike?")) {
       try {
-        await axios.delete(`http://127.0.0.1:8001/bikes/${bikeId}`);
+        await axios.delete(`http://127.0.0.1:8002/bikes/${bikeId}`);
         fetchBikes();
       } catch (error) {
         console.error("Error deleting bike:", error);

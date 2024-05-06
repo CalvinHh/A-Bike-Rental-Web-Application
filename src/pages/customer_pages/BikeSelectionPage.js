@@ -21,7 +21,7 @@ function BikeSelectionPage() {
   useEffect(() => {
     const fetchBikes = async () => {
       try {
-        const response = await fetch("http://localhost:8001/bikes/available");
+        const response = await fetch("http://localhost:8002/bikes/available");
         const data = await response.json();
         setBikes(data);
       } catch (error) {

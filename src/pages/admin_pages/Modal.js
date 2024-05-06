@@ -1,6 +1,5 @@
-// Modal.js
 import React from "react";
-import "../css/Modal.css"; // Import the CSS styles for the modal
+import "../css/Modal.css";
 
 function Modal({ isOpen, onClose, children }) {
   if (!isOpen) return null;

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../css/LoginPage.css"; // Ensure your CSS path is correct
+import "../css/LoginPage.css"; 
 
 function AdminLoginPage() {
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ function AdminLoginPage() {
       console.log("Login attempt with:", username, password);
 
       // Fetch the list of users from the API
-      const response = await fetch("http://127.0.0.1:8002/admins/");
+      const response = await fetch("http://127.0.0.1:8001/admins/");
       const users = await response.json();
 
       // Validate if the user is available in the list

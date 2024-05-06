@@ -19,8 +19,6 @@ function EditUser({ user, onSave, onCancel }) {
     onSave(editedUser);
   };
 
-  // ... editedUser, handleInputChange, handleCheckboxChange, handleSubmit remain unchanged ...
-
   return (
     <div className="edit-user-container">
       <h2 className="edit-user-header">Edit User</h2>
