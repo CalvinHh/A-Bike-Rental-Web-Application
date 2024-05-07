@@ -30,12 +30,12 @@ To run and test the application locally:
         f. npm install chart.js <br>
         g. npm install react-icons <br>
 
-2. Run the application locally:
-        npm start 
+2. Run the application locally:<br>
+        npm start <br>
 
-3. Run the build using serve:
-        npm install serve
-        serve -s build
+3. Run the build using serve:<br>
+        npm install serve<br>
+        serve -s build<br>
 
 ## Roadmap
 The application provides a rental service for bicycles and promises a sustainable development along with easy and fast commute. 
