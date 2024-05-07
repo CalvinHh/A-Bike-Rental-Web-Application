@@ -7,7 +7,7 @@ function ConfirmationModal({ bike, onClose }) {
     const [showPasscode, setShowPasscode] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [walletBalance, setWalletBalance] = useState(0);
-    const [lockCode, setLockCode] = useState('');  // State to hold the lock code
+    const [lockCode, setLockCode] = useState(''); 
     const user_id = sessionStorage.getItem('userId');
     const username = sessionStorage.getItem('username');
     const [errorMessage, setErrorMessage] = useState('');
@@ -38,9 +38,9 @@ function ConfirmationModal({ bike, onClose }) {
         // Prepare the POST request payload
         const payload = {
             user_id: parseInt(user_id), 
-            bike_id: bike.id, 
+            bike_id: bike.bike_id, 
             duration_hours: 1,
-            location: bike.location
+            location: bike.current_location
         };
     
         try {
@@ -58,23 +58,21 @@ function ConfirmationModal({ bike, onClose }) {
                 throw new Error(responseData.detail);
             }
     
-            // Check if the booking was successful
             if (responseData.message === "Bike booked successfully") {
                 console.log('Booking successful:', responseData);
-                setLockCode(responseData.lock_code); // Save the lock code from the response
-                // Wait 2 seconds after loading, then show the passcode modal
+                setLockCode(responseData.lock_code);
                 setTimeout(() => {
                     setIsLoading(false);
                     setShowPasscode(true);
                 }, 2000);
-                setErrorMessage(''); // Clear any previous errors
+                setErrorMessage('');
             } else {
-                throw new Error('Failed to book'); // Set error message if booking was not successful
+                throw new Error('Failed to book');
             }
 
             } catch (error) {
                 console.error('Failed to book bike:', error);
-                setErrorMessage(error.message); // Set error message from exception
+                setErrorMessage(error.message);
                 setIsLoading(false);
                 setShowConfirm(true); 
             }
@@ -88,10 +86,10 @@ function ConfirmationModal({ bike, onClose }) {
                         <h1>Booking Confirmation</h1>
                         <div className="confirmation-details">
                             <p>Username: <strong>{username}</strong></p>
-                            <p>Pickup Point: <strong>{bike.location}</strong></p>
+                            <p>Pickup Point: <strong>{bike.current_location}</strong></p>
                             <p>Bike Model: <strong>{bike.model}</strong></p>
-                            <p>Bike Status: <strong>{bike.status}</strong></p>
-                            <p>Bike ID: <strong>{bike.id}</strong></p>
+                            <p>Bike Status: <strong>{bike.bike_status}</strong></p>
+                            <p>Bike ID: <strong>{bike.bike_id}</strong></p>
                             <p>Price per Hour: <strong>￡{bike.price_per_hour} per hour</strong></p>
                             <p>Duration: <strong>{"1 hour"}</strong></p>
                             <p>Wallet Balance: <strong>￡{walletBalance}</strong></p>

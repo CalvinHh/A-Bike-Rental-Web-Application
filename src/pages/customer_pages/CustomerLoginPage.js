@@ -32,8 +32,8 @@ function LoginPage() {
       if (user.username === username) {
         console.log('User validated:', user);
         sessionStorage.setItem('userId', user.user_id);
-        sessionStorage.setItem('username', username);  // Store username in sessionStorage
-        navigate('/customer/home-customer');  // Navigate to Home Page
+        sessionStorage.setItem('username', username); 
+        navigate('/customer/home-customer');  
       } else {
         console.error('Invalid username or password');
         alert('Invalid username or password');

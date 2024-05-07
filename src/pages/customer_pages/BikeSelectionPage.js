@@ -34,7 +34,7 @@ function BikeSelectionPage() {
   useEffect(() => {
     if (selectedLocation) {
       const filtered = bikes.filter(
-        (bike) => bike.location === selectedLocation
+        (bike) => bike.current_location === selectedLocation
       );
       setFilteredBikes(filtered);
     }
@@ -58,16 +58,16 @@ function BikeSelectionPage() {
       <h1>Select Your Bike Location</h1>
       <select onChange={handleLocationChange} value={selectedLocation}>
         <option value="">Choose a Location</option>
-        {locations.map((location, index) => (
-          <option key={index} value={location}>
-            {location}
+        {locations.map((current_location, index) => (
+          <option key={index} value={current_location}>
+            {current_location}
           </option>
         ))}
       </select>
       <div className="bike-cards-container">
         {filteredBikes.map((bike) => (
           <div
-            key={bike.id}
+            key={bike.bike_id}
             className={`bike-card ${
               bike.model.includes("Electric") ? "electric-bike" : "city-bike"
             }`}
@@ -80,19 +80,19 @@ function BikeSelectionPage() {
               <h3>{bike.model}</h3>
               <p>
                 <strong>ID: </strong>
-                {bike.id}
+                {bike.bike_id}
               </p>
               <p>
                 <strong>Status: </strong>
-                {bike.status}
+                {bike.bike_status}
               </p>
               <p>
                 <strong>Location: </strong>
-                {bike.location}
+                {bike.current_location}
               </p>
               <p>
                 <strong>Condition: </strong>
-                {bike.condition}
+                {bike.bike_condition}
               </p>
               <p>
                 <strong>Price: </strong>￡{bike.price_per_hour}  per hour

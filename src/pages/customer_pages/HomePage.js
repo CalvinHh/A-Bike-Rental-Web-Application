@@ -9,7 +9,7 @@ function HomePage() {
       <Header />
       <section className="hero-section">
         <div className="hero-overlay">
-          <h1>Welcome to SurreyBikes.com</h1>
+          <h1>Welcome to CycleConnect.com</h1>
           <p>
             Your adventure starts here. Find the perfect bike to explore the
             city.
