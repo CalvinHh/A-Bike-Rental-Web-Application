@@ -15,9 +15,9 @@ function AddBike({ bike, closeModal }) {
   // State for form fields
   const [form, setForm] = useState({
     model: '',
-    status: '',
-    location: '',
-    condition: '',
+    bike_status: '',
+    current_location: '',
+    bike_condition: '',
     price_per_hour: '',
     last_maintenance_date: '',
     maintenance_history: ''
@@ -27,9 +27,9 @@ function AddBike({ bike, closeModal }) {
     if (bike) {
       setForm({
         model: bike.model || 'Select model',
-        status: bike.bike_status || 'Select status',
-        location: bike.current_location || 'Select location',
-        condition: bike.bike_condition || 'Select condition',
+        bike_status: bike.bike_status || 'Select status',
+        current_location: bike.current_location || 'Select location',
+        bike_condition: bike.bike_condition || 'Select condition',
         price_per_hour: bike.price_per_hour,
         last_maintenance_date: bike.last_maintenance_date,
         maintenance_history: bike.maintenance_history
@@ -51,7 +51,7 @@ function AddBike({ bike, closeModal }) {
       alert('Please select all required fields.');
       return;
     }
-    const url = bike && bike.bike_id ? `http://127.0.0.1:8001/bikes/${bike.bike_id}` : 'http://127.0.0.1:8001/bikes/';
+    const url = bike && bike.bike_id ? `http://localhost:8002/bikes/${bike.bike_id}` : 'http://localhost:8002/bikes/';
     const method = bike && bike.bike_id ? 'PUT' : 'POST';
  
     try {
