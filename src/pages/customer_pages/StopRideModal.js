@@ -23,7 +23,7 @@ function StopRideModal({ isVisible, message, onConfirm, onCancel, bookingId, use
             const data = await response.json();
 
             if (response.ok) {
-                alert(`Operation completed! ${data.message}. Amount deducted from wallet: £${data.final_price}`);
+                alert(`Operation completed! ${data.details.message}. Amount deducted from wallet: £${data.details.final_price}`);
                 onConfirm();
             } else {
                 alert(`Failed to stop the ride. Please try again or contact Admin. Error: ${data.detail || data.message}`);
