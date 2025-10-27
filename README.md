@@ -41,4 +41,4 @@ To run and test the application locally:
 The application provides a rental service for bicycles and promises a sustainable development along with easy and fast commute. 
  
 ## Project status
-Our project has an end to end flow up and running. We also need look forward for some future implementations like an IOT based system for bicycles and enabling GPS to get the live locations.
+My role in this project was to develop the Rentals microservice and the Frontend.
